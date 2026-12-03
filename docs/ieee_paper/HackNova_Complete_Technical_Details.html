@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HackNova - Complete Technical Details &amp; Experimental Evidence</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.65in 0.65in 0.72in 0.65in;
+    @bottom-left {
+      content: "HackNova Complete Technical Specification & Experimental Evidence";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.42;
+    color: #0f172a;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .cover-banner {
+    background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 60%, #6d28d9 100%);
+    color: #fff;
+    padding: 20pt 22pt;
+    border-radius: 8pt;
+    margin-bottom: 14pt;
+  }
+  .cover-kicker {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: #c4b5fd;
+    font-weight: 700;
+    margin-bottom: 4pt;
+  }
+  .cover-title {
+    font-size: 19pt;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 6pt 0;
+  }
+  .cover-sub {
+    font-size: 9.5pt;
+    color: #e2e8f0;
+    margin: 0 0 10pt 0;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14pt;
+    font-size: 8.2pt;
+    color: #ddd6fe;
+    border-top: 0.7pt solid rgba(255,255,255,0.22);
+    padding-top: 8pt;
+  }
+
+  .toc-box {
+    background: #f8fafc;
+    border: 0.8pt solid #cbd5e1;
+    border-radius: 6pt;
+    padding: 10pt 14pt;
+    margin-bottom: 14pt;
+    break-inside: avoid;
+  }
+  .toc-title {
+    font-weight: 700;
+    font-size: 9.5pt;
+    color: #1e1b4b;
+    margin-bottom: 5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3pt 16pt;
+    font-size: 8.5pt;
+    color: #334155;
+  }
+
+  h1.sec-head {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-bottom: 1.8pt solid #6d28d9;
+    padding-bottom: 3pt;
+    margin: 16pt 0 8pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h2.sub-head {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #4c1d95;
+    margin: 10pt 0 4pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p { margin: 0 0 6pt 0; text-align: justify; }
+  ul, ol { margin: 3pt 0 7pt 0; padding-left: 16pt; }
+  li { margin-bottom: 2.5pt; }
+
+  code {
+    font-family: "Cascadia Code", "Courier New", monospace;
+    font-size: 8.2pt;
+    background: #f1f5f9;
+    color: #312e81;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Cascadia Code", "Courier New", monospace;
+    font-size: 7.4pt;
+    line-height: 1.3;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 8pt 10pt;
+    border-radius: 5pt;
+    margin: 5pt 0 8pt 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+  }
+
+  pre.light {
+    background: #f8fafc;
+    color: #1e293b;
+    border: 0.7pt solid #cbd5e1;
+  }
+
+  .callout {
+    background: #f5f3ff;
+    border-left: 3pt solid #7c3aed;
+    padding: 7pt 10pt;
+    margin: 6pt 0 8pt 0;
+    font-size: 8.8pt;
+    border-radius: 0 4pt 4pt 0;
+    break-inside: avoid;
+  }
+
+  .warn-box {
+    background: #fffbeb;
+    border-left: 3pt solid #d97706;
+    padding: 7pt 10pt;
+    margin: 6pt 0 8pt 0;
+    font-size: 8.8pt;
+    border-radius: 0 4pt 4pt 0;
+    break-inside: avoid;
+  }
+
+  .eq-box {
+    background: #f8fafc;
+    border: 0.8pt solid #cbd5e1;
+    border-radius: 4pt;
+    padding: 7pt 10pt;
+    margin: 6pt 0;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10pt;
+    break-inside: avoid;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin: 6pt 0 10pt 0;
+    break-inside: avoid;
+  }
+  th, td {
+    padding: 4pt 5pt;
+    border: 0.5pt solid #cbd5e1;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eef2ff;
+    color: #1e1b4b;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  figure {
+    margin: 8pt 0 10pt 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  figcaption {
+    font-size: 8.2pt;
+    color: #475569;
+    margin-top: 4pt;
+  }
+
+  .badge-tag {
+    display: inline-block;
+    font-size: 7.2pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .tag-impl { background: #dcfce7; color: #166534; }
+  .tag-meas { background: #dbeafe; color: #1e40af; }
+  .tag-unavail { background: #fef3c7; color: #92400e; }
+
+  .ss-box {
+    border: 1.5pt dashed #64748b;
+    background: #f8fafc;
+    padding: 20pt 12pt;
+    text-align: center;
+    color: #475569;
+    font-size: 8.5pt;
+    border-radius: 6pt;
+  }
+</style>
+</head>
+<body>
+
+  <!-- COVER BANNER -->
+  <div class="cover-banner">
+    <div class="cover-kicker">Complete Technical Specification &amp; Empirical Evidence Dossier</div>
+    <div class="cover-title">HackNova: Autonomous Hackathon Operating Platform</div>
+    <div class="cover-sub">Comprehensive documentation of AI/ML Matchmaking, Groq Cloud LLM Integration, Full System Architecture, 25-Table Schema, 77 API Endpoints, 131 Automated Tests, and Measured Benchmarks</div>
+    <div class="meta-strip">
+      <span><b>Author:</b> Atharv Sachin Bawage (VIIT Pune)</span>
+      <span><b>Repo:</b> github.com/atharva8520/EDI_anushka</span>
+      <span><b>Live Stack:</b> Vercel + Render + Neon PostgreSQL</span>
+      <span><b>Verification Date:</b> December 3, 2026</span>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc-box">
+    <div class="toc-title">Document Structure &amp; Evidence Classification</div>
+    <div class="toc-grid">
+      <div>1. AI/ML Teammate Matchmaking Algorithm &amp; Code</div>
+      <div>5. Testing, Verification (131 Pytest Cases) &amp; Build Output</div>
+      <div>2. AI Copilot / Groq LLM Integration &amp; Fallbacks</div>
+      <div>6. Performance Evaluation &amp; Baseline Ablation</div>
+      <div>3. System Architecture, Workflows &amp; ER Diagram</div>
+      <div>7. Research Paper Material, Credentials &amp; Gaps Audit</div>
+      <div>4. Full Folder Structure, 77 APIs &amp; 25 Database Tables</div>
+      <div><i>Badges:</i> <span class="badge-tag tag-impl">Implemented</span> <span class="badge-tag tag-meas">Measured</span> <span class="badge-tag tag-unavail">Unmeasured / Planned</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h1 class="sec-head">1. AI/ML Teammate Matchmaking Algorithm</h1>
+
+  <h2 class="sub-head">1.1 Source Code Files &amp; Locations <span class="badge-tag tag-impl">Implemented</span></h2>
+  <ul>
+    <li><code>backend/app/services/ai/constants.py</code> (129 lines): Feature weights, proficiency scores, 7 discipline categories, 24 role aliases, 29 tech aliases, 3 protected slash terms, 29 keyword-to-category mappings.</li>
+    <li><code>backend/app/services/ai/skill_gap.py</code> (232 lines): Problem requirement tokenization, skill/category resolution, team strength calculation, and <code>determine_c_target()</code>.</li>
+    <li><code>backend/app/services/ai/scoring.py</code> (212 lines): Dominant team availability calculation (<code>compute_team_mode_availability</code>) and 5-factor scoring (<code>score_candidate</code>).</li>
+    <li><code>backend/app/api/routes/ai.py</code> (687 lines): Orchestration route <code>GET /api/ai/teams/{team_id}/recommendations</code> (lines 64&ndash;237), SQL candidate exclusion filtering, deterministic sorting, and <code>AIRun</code> logging (<code>model_version="weighted-v1"</code>).</li>
+  </ul>
+
+  <h2 class="sub-head">1.2 Exact Mathematical Formula <span class="badge-tag tag-impl">Implemented</span></h2>
+  <p>In <code>scoring.py</code> (lines 45&ndash;155), each candidate <i>u</i> is evaluated against target gap categories <i>C</i><sub>target</sub>, target domains <i>D</i><sub>target</sub>, and team schedule mode <i>M</i><sub>team</sub>:</p>
+  <div class="eq-box">
+    <b>Score(u)</b> = round( 100 &times; ( <b>0.40</b>&middot;F<sub>1</sub> + <b>0.15</b>&middot;F<sub>2</sub> + <b>0.20</b>&middot;F<sub>3</sub> + <b>0.10</b>&middot;F<sub>4</sub> + <b>0.15</b>&middot;F<sub>5</sub> ), 1 )
+  </div>
+  <ul>
+    <li><b>F<sub>1</sub> &mdash; Category Complement (Weight = 0.40):</b> Using proficiency weights <code>beginner=1</code>, <code>intermediate=2</code>, <code>advanced=3</code>, per-category skill sum is capped at 3.0 and averaged across |<i>C</i><sub>target</sub>|: <code>F1 = mean([min(1.0, sum(w)/3.0) for c in c_target])</code>.</li>
+    <li><b>F<sub>2</sub> &mdash; Skill Depth in Target Categories (Weight = 0.15):</b> Collects candidate skills falling in <i>C</i><sub>target</sub> (<i>S</i><sub>gap</sub>) and computes <code>F2 = sum(w) / (3.0 * len(S_gap))</code> (0.0 if empty).</li>
+    <li><b>F<sub>3</sub> &mdash; Domain Overlap (Weight = 0.20):</b> Compares lowercased <code>user_domain_interests</code> against hackathon + problem domains: <code>min(1.0, |D(u) &cap; D_target| / |D_target|)</code>, or <code>0.5</code> if <i>D</i><sub>target</sub> is empty.</li>
+    <li><b>F<sub>4</sub> &mdash; Availability Compatibility (Weight = 0.10):</b> <code>1.0</code> if candidate availability is <code>flexible</code> or matches <code>team_mode</code>; <code>0.8</code> for partial match (e.g., weekday vs. flexible); <code>0.5</code> if unset; <code>0.3</code> if <code>limited</code>; <code>0.0</code> for opposing <code>weekdays</code> vs. <code>weekends</code>.</li>
+    <li><b>F<sub>5</sub> &mdash; Preferred-Role Fit (Weight = 0.15):</b> Maps <code>user_preferred_roles</code> via 24 <code>CATEGORY_ALIASES</code> (e.g., <code>"ml engineer" &rarr; "AI/ML"</code>, <code>"full stack developer" &rarr; "Backend"</code>) and computes <code>min(1.0, |R_mapped &cap; C_target| / |C_target|)</code>.</li>
+  </ul>
+
+  <h2 class="sub-head">1.3 Exact Scoring Implementation Excerpt (<code>scoring.py</code>)</h2>
+<pre>raw_score = (
+    WEIGHT_CATEGORY_COMPLEMENT * f1   # 0.40
+    + WEIGHT_SKILL_DEPTH * f2         # 0.15
+    + WEIGHT_DOMAIN_OVERLAP * f3      # 0.20
+    + WEIGHT_AVAILABILITY * f4        # 0.10
+    + WEIGHT_PREFERRED_ROLE * f5      # 0.15
+)
+score = round(raw_score * 100.0, 1)</pre>
+
+  <h2 class="sub-head">1.4 Input Features, Preprocessing &amp; Ranking Logic</h2>
+  <ol>
+    <li><b>Tokenization (<code>tokenize_technologies</code>):</b> Replaces <code>PROTECTED_SLASH_TERMS</code> (<code>ai/ml</code>, <code>ui/ux</code>, <code>ci/cd</code>) with temporary placeholders before splitting on commas, semicolons, and slashes.</li>
+    <li><b>Two-Stage Resolution (<code>resolve_tech_term</code>):</b> Stage A normalizes via <code>TECH_ALIAS_MAP</code> (29 mappings) and queries database <code>skills</code>. Stage B scans <code>KEYWORD_CATEGORY_MAP</code> (29 keywords sorted longest-first with regex word boundaries) across <code>ROLE_CATEGORIES</code> (<code>Frontend</code>, <code>Backend</code>, <code>AI/ML</code>, <code>UI/UX</code>, <code>Data</code>, <code>Product</code>, <code>Presentation</code>). Unmatched terms are labeled <code>unclassified</code>.</li>
+    <li><b>Target Gap Cascade (<code>determine_c_target</code>):</b> Priority <code>(a)</code> categories of missing/partial problem items; <code>(b)</code> categories with team strength 0; <code>(c)</code> thin categories (strength &lt; 3); <code>(d)</code> all 7 categories.</li>
+    <li><b>Pool Filtering &amp; Determinism:</b> Excludes non-student users, current/past members of the team, active members of other teams in the <i>same</i> hackathon, and candidates with 0 listed skills (counted in <code>excluded_incomplete_count</code>). Sorted deterministically by <code>(-score, full_name.lower(), str(id))</code>.</li>
+  </ol>
+
+  <h2 class="sub-head">1.5 Dataset Details &amp; Telemetry <span class="badge-tag tag-meas">Measured</span></h2>
+  <table>
+    <thead>
+      <tr><th>Database / Entity</th><th class="num">Live Neon PostgreSQL (Dec 3, 2026)</th><th class="num">Local JSON Export</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>users</code> / <code>profiles</code></td><td class="num">7 / 7</td><td class="num">7 / 7</td></tr>
+      <tr><td><code>skills</code> (canonical catalog across 7 categories)</td><td class="num">16</td><td class="num">16</td></tr>
+      <tr><td><code>user_skills</code> / <code>user_preferred_roles</code> / <code>user_domain_interests</code></td><td class="num">22 / 22 / 22</td><td class="num">28 / 22 / 22</td></tr>
+      <tr><td><code>previous_projects</code></td><td class="num">6</td><td class="num">4</td></tr>
+      <tr><td><code>hackathons</code> / <code>hackathon_problems</code> / <code>judging_criteria</code></td><td class="num">7 / 7 / 25</td><td class="num">4 / 4 / 13</td></tr>
+      <tr><td><code>teams</code> / <code>team_members</code> / <code>team_invites</code></td><td class="num">2 / 4 / 1</td><td class="num">3 / 4 / 4</td></tr>
+      <tr><td><code>projects</code> / <code>tasks</code> / <code>activity_logs</code></td><td class="num">1 / 16 / 7</td><td class="num">2 / *(stale SQL name)*</td></tr>
+      <tr><td><code>ai_runs</code> (Telemetry)</td><td class="num"><b>43</b> (20 rec, 16 gap, 5 chat, 2 decomp)</td><td class="num">Not exported</td></tr>
+      <tr><td><code>ai_feedback</code> (User Ratings)</td><td class="num"><b>0</b></td><td class="num">Not exported</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2 -->
+  <h1 class="sec-head">2. AI Copilot / Groq LLM Integration</h1>
+  <p><b>Files:</b> <code>backend/app/services/ai/llm.py</code> (213 lines), <code>backend/app/api/routes/ai.py</code> (lines 450&ndash;687), and <code>frontend/src/pages/workspace/CopilotTab.tsx</code> (397 lines).<br>
+  <b>Configured Model &amp; Provider:</b> <code>LLM_PROVIDER=groq</code>, <code>LLM_MODEL=openai/gpt-oss-120b</code> (fallback defaults in <code>config.py</code>: <code>stub</code> / <code>gpt-4o-mini</code> if <code>.env</code> is absent). Calls <code>https://api.groq.com/openai/v1/chat/completions</code> via <code>httpx.post</code> with <code>timeout=12.0</code> s and <code>temperature=0.2</code>.</p>
+
+  <ul>
+    <li><b>1. Match Explanation (<code>explain_candidate_match</code>, <code>max_tokens=150</code>):</b> Converts candidate skills, roles, problem title, and team <code>c_target</code> into a concise 2-sentence fit explanation.</li>
+    <li><b>2. Task Decomposition (<code>decompose_problem_tasks</code>, <code>max_tokens=700</code>):</b> Requests strict JSON arrays (<code>title</code>, <code>description</code>, <code>priority</code>, <code>category</code>), strips optional markdown fences, parses via <code>json.loads()</code>, and inserts <code>Task</code> rows into the Kanban board when <code>auto_create=true</code>.</li>
+    <li><b>3. Contextual Sprint Chat (<code>copilot_chat_response</code>, <code>max_tokens=400</code>):</b> Builds a team- and problem-contextualized system prompt and injects the last 6 messages (<code>history[-6:]</code>) for continuity. UI includes 4 quick-prompt presets and +1/&minus;1 feedback controls.</li>
+    <li><b>Fault-Tolerant Fallback (<code>_generate_stub_response</code>):</b> Automatically activates if <code>LLM_PROVIDER != "groq"</code>, key is empty, HTTP status != 200, or request times out, returning keyword-routed guidance or a 5-task structural JSON array.</li>
+  </ul>
+
+  <h2 class="sub-head">2.1 Sample Live Groq Inputs &amp; Actual Verified Outputs <span class="badge-tag tag-meas">Measured</span></h2>
+<pre class="light"><b>[Sample 1] explain_candidate_match (Measured Latency: 1,649.7 ms, Model: openai/gpt-oss-120b)</b>
+Input : candidate="Meera Iyer", skills=["Python", "PyTorch", "NLP", "Data Analysis"],
+        missing_categories=["Data", "Frontend"], problem="Ambulance Dispatch Telemetry"
+Output: "Meera's strong Python and data-analysis expertise directly fulfills the squad's immediate need for robust data handling and insight generation for ambulance telemetry. Her AI/ML background also lets her build predictive models and create interactive visual dashboards that complement the frontend development"
+
+<b>[Sample 2] decompose_problem_tasks (Measured Latency: 2,380.2 ms, 6 JSON tasks returned)</b>
+Input : problem_title="Emergency Capacity Signal", required_tech="Python, maps, time-series, role-based dashboards"
+Output: [
+  {"title": "Ingest Real-Time ICU Bed and Diversion Data", "priority": "high", "category": "Backend", ...},
+  {"title": "Expose Capacity API with Role-Based Access", "priority": "high", "category": "Backend", ...},
+  ... (4 more Frontend, Data, and Testing tasks)
+]
+
+<b>[Sample 3] copilot_chat_response (Measured Latency: 1,697.4 ms, Output Length: 1,012 chars)</b>
+Input : "Suggest the 3 most important database tables we need for ambulance dispatch telemetry."
+Output: Structured Markdown defining 3 core tables starting with `ambulances` asset catalog, columns, constraints, and indexes.</pre>
+
+  <!-- SECTION 3 -->
+  <h1 class="sec-head">3. System Architecture, Workflows &amp; ER Diagram</h1>
+
+  <figure>
+    <svg viewBox="0 0 680 215" width="100%" xmlns="http://www.w3.org/2000/svg" style="border:0.8pt solid #cbd5e1;border-radius:6px;background:#ffffff;">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+        </marker>
+      </defs>
+      <rect x="14" y="10" width="652" height="48" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+      <text x="340" y="25" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e1b4b">Frontend Presentation Layer: React 18 + TypeScript + Vite 6 (Hosted on Vercel Edge CDN)</text>
+      <text x="175" y="44" text-anchor="middle" font-size="8.8" fill="#3730a3">Public Routes: /, /hackathons, /hackathons/:id, /companies, /projects, /host</text>
+      <text x="515" y="44" text-anchor="middle" font-size="8.8" fill="#3730a3">Protected Routes: /app, /team/find, /workspace, /admin/*</text>
+
+      <line x1="340" y1="58" x2="340" y2="78" stroke="#334155" stroke-width="1.2" marker-end="url(#arw)"/>
+      <text x="348" y="72" font-size="8.2" font-family="Courier New, monospace" fill="#334155">HTTPS REST JSON + HS256 Bearer JWT</text>
+
+      <rect x="14" y="80" width="652" height="74" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+      <text x="340" y="95" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Backend Application Layer: FastAPI 0.115 + Uvicorn (Hosted on Render Free Container)</text>
+
+      <rect x="26" y="103" width="145" height="42" rx="4" fill="#fff" stroke="#64748b"/>
+      <text x="98" y="119" text-anchor="middle" font-size="9" font-weight="bold">Auth &amp; RBAC</text>
+      <text x="98" y="133" text-anchor="middle" font-size="8">JWT HS256 + bcrypt</text>
+
+      <rect x="184" y="103" width="155" height="42" rx="4" fill="#fff" stroke="#7c3aed"/>
+      <text x="261" y="119" text-anchor="middle" font-size="9" font-weight="bold" fill="#5b21b6">ML Matchmaking</text>
+      <text x="261" y="133" text-anchor="middle" font-size="8">skill_gap.py + scoring.py</text>
+
+      <rect x="352" y="103" width="150" height="42" rx="4" fill="#fff" stroke="#0d9488"/>
+      <text x="427" y="119" text-anchor="middle" font-size="9" font-weight="bold" fill="#115e59">AI Copilot Service</text>
+      <text x="427" y="133" text-anchor="middle" font-size="8">llm.py + Fallback Stub</text>
+
+      <rect x="515" y="103" width="138" height="42" rx="4" fill="#fff" stroke="#d97706"/>
+      <text x="584" y="119" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Workspace &amp; Judge</text>
+      <text x="584" y="133" text-anchor="middle" font-size="8">Kanban, Submit, Rubrics</text>
+
+      <line x1="185" y1="154" x2="185" y2="173" stroke="#334155" stroke-width="1.2" marker-end="url(#arw)"/>
+      <text x="192" y="167" font-size="8" font-family="Courier New, monospace" fill="#334155">SQLAlchemy 2.0 + psycopg3</text>
+
+      <line x1="505" y1="154" x2="505" y2="173" stroke="#334155" stroke-width="1.2" marker-end="url(#arw)"/>
+      <text x="498" y="167" text-anchor="end" font-size="8" font-family="Courier New, monospace" fill="#334155">HTTPX POST (12s timeout)</text>
+
+      <rect x="26" y="175" width="318" height="32" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.1"/>
+      <text x="185" y="190" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#065f46">Neon Serverless PostgreSQL (25 Normalized Tables)</text>
+      <text x="185" y="201" text-anchor="middle" font-size="8" fill="#065f46">Alembic Migrations 0001&ndash;0005 | Local Dev: SQLite</text>
+
+      <rect x="358" y="175" width="295" height="32" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.1"/>
+      <text x="505" y="190" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9a3412">Groq Cloud API (openai/gpt-oss-120b)</text>
+      <text x="505" y="201" text-anchor="middle" font-size="8" fill="#9a3412">Ultra-Low-Latency Inference | Temp=0.2</text>
+    </svg>
+    <figcaption><b>Figure 1:</b> End-to-End Decoupled System Architecture of HackNova.</figcaption>
+  </figure>
+
+  <h2 class="sub-head">3.1 Core Operational Workflows</h2>
+  <ol>
+    <li><b>Matchmaking Workflow:</b> Squad member triggers <code>GET /api/ai/teams/{team_id}/recommendations</code> &rarr; <code>_check_team_membership</code> validates access &rarr; <code>analyze_skill_gap()</code> &amp; <code>determine_c_target()</code> compute missing categories &rarr; SQL query fetches eligible students excluding same-hackathon active members &rarr; <code>score_candidate()</code> computes <i>F</i><sub>1</sub>..<i>F</i><sub>5</sub> + top 3 reasons &rarr; deterministic sort &rarr; persisted in <code>ai_runs</code>.</li>
+    <li><b>AI Copilot Workflow:</b> User sends prompt or clicks <i>Auto-Generate Sprint Backlog</i> &rarr; backend loads team/problem context &rarr; calls Groq API (12 s timeout) or <code>_generate_stub_response()</code> fallback &rarr; optionally inserts generated tasks into <code>tasks</code> table &rarr; logs <code>AIRun</code>.</li>
+    <li><b>Submission &amp; Judging Workflow:</b> Team submits deliverables via <code>POST /api/projects/{id}/submit</code> (sets <code>is_submitted=True</code>, records <code>ActivityLog</code>) &rarr; Admin evaluates criteria on 1&ndash;10 scale via <code>POST /api/projects/{id}/evaluations</code> computing <code>TotalScore = round((sum(score * weight) / sum(weight)) * 10, 2)</code> &rarr; Public Leaderboard ranks submitted projects by mean judge score and assigns Gold/Silver/Bronze/Finalist badges.</li>
+  </ol>
+
+  <!-- SECTION 4 -->
+  <h1 class="sec-head">4. Technical Implementation, Folder Structure, APIs &amp; Database</h1>
+
+  <h2 class="sub-head">4.1 Repository Folder Structure</h2>
+<pre class="light">EDI_anushka/
+├── Dockerfile, render.yaml, neon.ts, docker-compose.yml, .github/workflows/keep_alive.yml
+├── README.md, PROJECT_DOCUMENTATION.md, docs/DEPLOYMENT.md
+├── docs/ieee_paper/ (HackNova_IEEE_Research_Paper.pdf, .tex, .html, HackNova_Complete_Technical_Details.pdf)
+├── backend/
+│   ├── alembic/versions/ (0001_part1_foundation .. 0005_submissions_and_judging)
+│   ├── app/
+│   │   ├── api/routes/ (admin, ai, auth, dashboard, hackathons, projects, students, submissions, teams, users)
+│   │   ├── core/ (config.py, deps.py, security.py), database/ (base.py, session.py), main.py, seed.py
+│   │   ├── models/ (ai, evaluation, hackathon, profile, project, skill, team, user)
+│   │   ├── schemas/ (11 Pydantic v2 files) &amp; services/ (ai/{constants,llm,scoring,skill_gap}.py, dashboard, ids, profile, project, query_helpers, serializers, team)
+│   └── tests/ (12 test_*.py files, conftest.py, factories.py)
+└── frontend/
+    ├── vercel.json, public/_redirects, tailwind.config.js, vite.config.ts
+    └── src/ (App.tsx, api/client.ts, context/AuthContext.tsx, components/*, data/{companies,projects}.ts, pages/{admin,companies,hackathons,organizer,projects,teams,workspace}/*)</pre>
+
+  <h2 class="sub-head">4.2 Complete 25-Table Relational Database Schema <span class="badge-tag tag-impl">Implemented</span></h2>
+  <table>
+    <thead>
+      <tr><th>Table Name</th><th class="num">Cols</th><th>Foreign Key Targets</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>users</code></td><td class="num">11</td><td>&mdash;</td><td>Auth credentials, role (<code>student</code>/<code>admin</code>), college, branch, year</td></tr>
+      <tr><td><code>profiles</code></td><td class="num">10</td><td><code>users.id</code></td><td>Bio, GitHub/portfolio URLs, availability, experience</td></tr>
+      <tr><td><code>skills</code></td><td class="num">4</td><td>&mdash;</td><td>16 canonical skills across 7 categories</td></tr>
+      <tr><td><code>user_skills</code></td><td class="num">5</td><td><code>users.id</code>, <code>skills.id</code></td><td>User skill proficiency (<code>beginner</code>/<code>intermediate</code>/<code>advanced</code>)</td></tr>
+      <tr><td><code>user_preferred_roles</code></td><td class="num">4</td><td><code>users.id</code></td><td>Candidate preferred team roles</td></tr>
+      <tr><td><code>user_domain_interests</code></td><td class="num">4</td><td><code>users.id</code></td><td>Interest tags (Healthcare, FinTech, Climate, etc.)</td></tr>
+      <tr><td><code>previous_projects</code></td><td class="num">7</td><td><code>users.id</code></td><td>Prior portfolio items &amp; tech stacks</td></tr>
+      <tr><td><code>hackathons</code></td><td class="num">18</td><td><code>users.id</code></td><td>Event metadata, dates, rules, team limits, FSM status</td></tr>
+      <tr><td><code>hackathon_domains</code></td><td class="num">3</td><td><code>hackathons.id</code></td><td>Domain tags linked to events</td></tr>
+      <tr><td><code>hackathon_problems</code></td><td class="num">15</td><td><code>hackathons.id</code></td><td>Problem statements, constraints, <code>required_technologies</code></td></tr>
+      <tr><td><code>judging_criteria</code></td><td class="num">5</td><td><code>hackathons.id</code></td><td>Weighted rubric criteria per hackathon</td></tr>
+      <tr><td><code>teams</code></td><td class="num">7</td><td><code>hackathons.id</code>, <code>users.id</code></td><td>Squads with unique invite code and leader</td></tr>
+      <tr><td><code>team_members</code></td><td class="num">6</td><td><code>teams.id</code>, <code>users.id</code></td><td>Squad roster, role, status (<code>active</code>/<code>invited</code>/<code>left</code>)</td></tr>
+      <tr><td><code>team_problem_selections</code></td><td class="num">5</td><td><code>teams.id</code>, <code>hackathon_problems.id</code>, <code>users.id</code></td><td>1:1 selected challenge per squad</td></tr>
+      <tr><td><code>team_invites</code></td><td class="num">6</td><td><code>teams.id</code>, <code>users.id</code> (&times;2)</td><td>Inviter, invitee, status (<code>pending</code>/<code>accepted</code>/<code>declined</code>)</td></tr>
+      <tr><td><code>projects</code></td><td class="num">16</td><td><code>teams.id</code>, <code>users.id</code> (&times;2)</td><td>Deliverables (repo, demo, video, pitch deck, tech_stack, <code>is_submitted</code>)</td></tr>
+      <tr><td><code>milestones</code></td><td class="num">6</td><td><code>projects.id</code></td><td>Sprint milestone targets &amp; due dates</td></tr>
+      <tr><td><code>tasks</code></td><td class="num">14</td><td><code>projects.id</code>, <code>milestones.id</code>, <code>users.id</code> (&times;2)</td><td>Kanban items (todo, in_progress, review, completed, priority, position)</td></tr>
+      <tr><td><code>activity_logs</code></td><td class="num">8</td><td><code>projects.id</code>, <code>users.id</code></td><td>Immutable workspace audit logs</td></tr>
+      <tr><td><code>project_notes</code></td><td class="num">8</td><td><code>projects.id</code>, <code>users.id</code> (&times;2)</td><td>Shared architecture notes &amp; documentation</td></tr>
+      <tr><td><code>checklist_items</code></td><td class="num">11</td><td><code>projects.id</code>, <code>users.id</code> (&times;2)</td><td>Pre-flight submission checklist items</td></tr>
+      <tr><td><code>ai_runs</code></td><td class="num">8</td><td><code>users.id</code>, <code>teams.id</code></td><td>JSON input/output telemetry &amp; <code>model_version</code></td></tr>
+      <tr><td><code>ai_feedback</code></td><td class="num">7</td><td><code>ai_runs.id</code>, <code>users.id</code></td><td>+1 / &minus;1 ratings &amp; comments</td></tr>
+      <tr><td><code>project_evaluations</code></td><td class="num">8</td><td><code>projects.id</code>, <code>hackathons.id</code>, <code>users.id</code></td><td>Unique per judge+project evaluation &amp; <code>total_score</code></td></tr>
+      <tr><td><code>criterion_scores</code></td><td class="num">5</td><td><code>project_evaluations.id</code>, <code>judging_criteria.id</code></td><td>Individual criterion score (1&ndash;10) &amp; notes</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-head">4.3 Implementation Completeness &amp; RBAC Audit <span class="badge-tag tag-impl">Verified</span></h2>
+  <ul>
+    <li><b>Authentication &amp; RBAC:</b> Passwords hashed via <code>passlib</code>+<code>bcrypt</code>; HS256 JWT tokens carry <code>sub</code> &amp; <code>role</code> (60-min standard; 7-day <code>remember_me</code>). <code>require_admin</code> gates organizer consoles and judge evaluation submissions; <code>_check_team_membership</code> and <code>check_project_access</code> guard team AI &amp; workspace routes (admins hold read-only workspace visibility).</li>
+    <li><b>Fully Implemented End-to-End:</b> Auth, profiles, hackathon CRUD/discovery, hosting wizard (<code>POST /api/hackathons/host</code>), teams/invites, AI matchmaking &amp; skill-gap, Groq AI copilot, Kanban workspace (tasks, milestones, notes, checklists, activity logs), final submissions, rubric evaluations, live leaderboard, and Admin console.</li>
+    <li><b>Partially Implemented / Static Showcase Elements:</b> <code>CompaniesPage.tsx</code> (<code>VERIFIED_COMPANIES</code>) and <code>ProjectsShowcasePage.tsx</code> (<code>SHOWCASE_PROJECTS</code>) render curated static TypeScript arrays rather than database queries (live submitted projects appear per-event in <code>LeaderboardTab.tsx</code>). <code>LandingPage.tsx</code> mixes a live 3-hackathon API feed with static hero counters/countdown UI. Legacy files <code>PlaceholderPage.tsx</code> and <code>AdminComingSoonPage.tsx</code> remain unrouted.</li>
+  </ul>
+
+  <h2 class="sub-head">4.4 Pre-Seeded Test Accounts &amp; Deployment Stack</h2>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Email</th><th>Password</th><th>Purpose / Context</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Admin / Lead Judge</b></td><td><code>admin@hacknova.dev</code></td><td><code>Admin@12345</code></td><td>Admin console, hackathon management, judge scoring rubric</td></tr>
+      <tr><td><b>Student (Team Lead)</b></td><td><code>aditi@hacknova.dev</code></td><td><code>Student@123</code></td><td>Signal Room squad lead, workspace &amp; final submission</td></tr>
+      <tr><td><b>Students (Pool)</b></td><td><code>rahul@</code>, <code>meera@</code>, <code>kabir@hacknova.dev</code></td><td><code>Student@123</code></td><td>Teammate &amp; candidate matchmaking pool</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5 -->
+  <h1 class="sec-head">5. Testing &amp; Verification Report</h1>
+  <div class="callout">
+    <b>Backend Pytest Summary (Measured Dec 3, 2026 via <code>pytest tests -v</code>):</b> <b>131 passed, 0 failed, 682 warnings in 186.21 s (0:03:06)</b> on isolated in-memory SQLite (<code>conftest.py</code>).<br>
+    <b>Frontend Build Summary (Measured Dec 3, 2026 via <code>npm run build</code>):</b> <code>tsc -b &amp;&amp; vite build</code> transformed <b>2,470 modules</b> in <b>14.55 s</b> with exit code 0 (<code>index.html</code>: 0.74 kB, CSS: 72.13 kB, JS: 1,181.76 kB / 319.28 kB gzip). <i>Note:</i> No automated frontend unit or Playwright/Cypress browser tests exist in <code>frontend/package.json</code>.
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Pytest File</th><th class="num">Tests Passed</th><th>Exact Verified Behaviors</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>test_deploy_hardening.py</code></td><td class="num">20</td><td><code>normalize_database_url</code>, production JWT/CORS rules, <code>create_admin</code> CLI, production seed guard</td></tr>
+      <tr><td><code>test_teams_module3.py</code></td><td class="num">19</td><td>Team creation, invite codes, member removal, leadership transfer, leave rules, E2E walkthrough</td></tr>
+      <tr><td><code>test_ai_module5a.py</code></td><td class="num">17</td><td>Tech tokenization, alias/keyword matching, deterministic ranking, exclusions, zero-skill count, no N+1 queries, feedback summary</td></tr>
+      <tr><td><code>test_teams_module3b.py</code></td><td class="num">13</td><td>Multi-hackathon teams, cross-team AI candidate exclusions, dashboard active counts</td></tr>
+      <tr><td><code>test_admin_module8.py</code></td><td class="num">12</td><td>Admin RBAC, status transitions, problem CRUD, team search pagination, LIKE escaping, metrics</td></tr>
+      <tr><td><code>test_workspace_module4.py</code></td><td class="num">11</td><td>Project creation, Kanban tasks, drag-drop reindexing, milestones, admin read-only checks</td></tr>
+      <tr><td><code>test_execution_module6.py</code></td><td class="num">9</td><td>Checklists, default checklist items, notes CRUD, activity logs</td></tr>
+      <tr><td><code>test_hackathon_discovery.py</code></td><td class="num">7</td><td>Discovery filters, visibility rules, problem selection, <code>POST /hackathons/host</code></td></tr>
+      <tr><td><code>test_part1.py</code></td><td class="num">7</td><td>Auth registration/login, JWT expiry/roles, profile completion</td></tr>
+      <tr><td><code>test_stable_pagination_order.py</code></td><td class="num">6</td><td>Deterministic multi-page pagination stability without duplicates</td></tr>
+      <tr><td><code>test_ai_module5b.py</code></td><td class="num">5</td><td><code>explain-match</code>, <code>decompose-tasks</code> (with/without <code>auto_create</code>), <code>copilot-chat</code> &amp; DB logging</td></tr>
+      <tr><td><code>test_module7_judging.py</code></td><td class="num">5</td><td>Deliverable submission lifecycle, outsider blocks, rubric scoring, leaderboard rankings</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 6 -->
+  <h1 class="sec-head">6. Performance Evaluation &amp; Experimental Benchmarks</h1>
+
+  <h2 class="sub-head">6.1 Matchmaking Scaling &amp; Peak Memory <span class="badge-tag tag-meas">Measured</span></h2>
+  <table>
+    <thead>
+      <tr><th class="num">Candidate Pool (N)</th><th class="num">Mean Latency (ms)</th><th class="num">Median (ms)</th><th class="num">Min &ndash; Max (ms)</th><th class="num">Peak Traced Mem (KB)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">4</td><td class="num">1.409</td><td class="num">1.290</td><td class="num">1.168 &ndash; 2.009</td><td class="num">5.63</td></tr>
+      <tr><td class="num">50</td><td class="num">18.093</td><td class="num">17.970</td><td class="num">17.472 &ndash; 18.977</td><td class="num">47.12</td></tr>
+      <tr><td class="num">500</td><td class="num">201.708</td><td class="num">206.091</td><td class="num">181.866 &ndash; 211.926</td><td class="num">454.45</td></tr>
+      <tr><td class="num">1,000</td><td class="num">403.755</td><td class="num">410.646</td><td class="num">372.061 &ndash; 429.479</td><td class="num">885.83</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-head">6.2 Controlled Baseline Comparison (20 Trials, N=100, Top-5 Selection) <span class="badge-tag tag-meas">Measured</span></h2>
+  <table>
+    <thead>
+      <tr><th>Selection Strategy</th><th class="num">Composite Score (Mean &plusmn; SD)</th><th class="num">F<sub>1</sub> (Gap)</th><th class="num">F<sub>2</sub> (Depth)</th><th class="num">F<sub>3</sub> (Domain)</th><th class="num">F<sub>4</sub> (Avail)</th><th class="num">F<sub>5</sub> (Role)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Weighted-v1</b></td><td class="num"><b>68.00 &plusmn; 8.83</b></td><td class="num">0.682</td><td class="num"><b>0.867</b></td><td class="num"><b>0.690</b></td><td class="num"><b>0.778</b></td><td class="num"><b>0.410</b></td></tr>
+      <tr><td>Skills-Only (F<sub>1</sub>, F<sub>2</sub>)</td><td class="num">61.91 &plusmn; 11.49</td><td class="num"><b>0.793</b></td><td class="num">0.863</td><td class="num">0.385</td><td class="num">0.556</td><td class="num">0.265</td></tr>
+      <tr><td>Random Baseline</td><td class="num">31.02 &plusmn; 18.49</td><td class="num">0.248</td><td class="num">0.372</td><td class="num">0.330</td><td class="num">0.651</td><td class="num">0.160</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-head">6.3 FastAPI Endpoint &amp; Groq API Latencies <span class="badge-tag tag-meas">Measured</span></h2>
+  <table>
+    <thead>
+      <tr><th>Endpoint / Operation</th><th class="num">Mean Latency</th><th class="num">Min &ndash; Max</th><th>Measurement Conditions</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>GET /health</code></td><td class="num">1.88 ms</td><td class="num">1.69 &ndash; 2.09 ms</td><td>5 runs, in-process <code>TestClient</code></td></tr>
+      <tr><td><code>GET /api/hackathons</code></td><td class="num">11.15 ms</td><td class="num">7.96 &ndash; 15.58 ms</td><td>5 runs, seeded SQLite</td></tr>
+      <tr><td><code>GET /api/ai/teams/{id}/skill-gap</code></td><td class="num">20.76 ms</td><td class="num">12.59 &ndash; 46.36 ms</td><td>5 runs, JWT auth + DB + NLP</td></tr>
+      <tr><td><code>GET /api/hackathons/{id}/leaderboard</code></td><td class="num">24.35 ms</td><td class="num">8.25 &ndash; 85.91 ms</td><td>5 runs, aggregation + sort</td></tr>
+      <tr><td><code>GET /api/ai/teams/{id}/recommendations</code></td><td class="num">26.90 ms</td><td class="num">21.36 &ndash; 42.14 ms</td><td>5 runs, scoring + <code>AIRun</code> commit</td></tr>
+      <tr><td><code>POST /api/auth/login</code></td><td class="num">388.89 ms</td><td class="num">single run</td><td>Includes bcrypt verification</td></tr>
+      <tr><td>Groq: <code>explain_candidate_match</code></td><td class="num">1,649.7 ms</td><td class="num">single call</td><td>Live HTTPS to <code>openai/gpt-oss-120b</code></td></tr>
+      <tr><td>Groq: <code>copilot_chat_response</code></td><td class="num">1,697.4 ms</td><td class="num">single call</td><td>Live HTTPS (1,012-char reply)</td></tr>
+      <tr><td>Groq: <code>decompose_problem_tasks</code></td><td class="num">2,380.2 ms</td><td class="num">single call</td><td>Live HTTPS (6 tasks JSON)</td></tr>
+      <tr><td>Offline Stub (all 3 calls combined)</td><td class="num">0.0398 ms</td><td class="num">single batch</td><td><code>_generate_stub_response()</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-head">6.4 Unmeasured Metrics &amp; Proposed Future Experiments <span class="badge-tag tag-unavail">Unavailable / Planned</span></h2>
+  <div class="warn-box">
+    <b>Explicitly Unavailable Right Now:</b>
+    <ul>
+      <li>Full container OS-level RAM/RSS on Render under load (only Python <code>tracemalloc</code> heap delta for the matchmaking loop was measured).</li>
+      <li>Multi-user concurrent throughput / stress testing (e.g., 50&ndash;200 virtual users via Locust or k6) and multi-trial Groq p95 reliability rates.</li>
+      <li>Human-annotated ranking accuracy metrics (Precision@5, NDCG@5, MRR) and real-user <code>ai_feedback</code> satisfaction rate (currently 0 rows in Neon DB).</li>
+      <li>Live browser PNG screenshots were unavailable automatically because Chrome remote debugging (port 9222) was inactive; insert captures in the placeholder slot below.</li>
+    </ul>
+  </div>
+
+  <figure>
+    <div class="ss-box">
+      <b>[Author Screenshot Insertion Slot]</b><br>
+      Paste screenshots captured from your live Vercel deployment (Landing Page, Teammate Matchmaker, AI Sprint Copilot, Kanban Workspace, Judging Modal, and Podium Leaderboard).
+    </div>
+  </figure>
+
+</body>
+</html>
