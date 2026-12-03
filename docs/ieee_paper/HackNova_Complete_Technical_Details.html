@@ -517,6 +517,15 @@ Output: Structured Markdown defining 3 core tables starting with `ambulances` as
   <!-- SECTION 6 -->
   <h1 class="sec-head">6. Performance Evaluation &amp; Experimental Benchmarks</h1>
 
+  <h2 class="sub-head">6.0 Experimental Setup, Pool Generation, Protocol &amp; Testbed <span class="badge-tag tag-impl">Verified</span></h2>
+  <ul>
+    <li><b>Test Machine Hardware &amp; OS:</b> AMD Ryzen 5 5600H (6 cores, 12 logical processors, 3,301 MHz max clock), 15.34 GB physical RAM, Microsoft Windows 11 Home Single Language (<code>10.0.26300</code>, 64-bit).</li>
+    <li><b>Software Stack:</b> Python <code>3.12.10</code> (64-bit), FastAPI <code>0.115.6</code>, Uvicorn <code>0.34.0</code>, SQLAlchemy <code>2.0.36</code>, Alembic <code>1.14.0</code>, Pydantic <code>2.10.4</code>, <code>psycopg[binary] 3.2.3</code>, HTTPX <code>0.28.1</code>, Pytest <code>8.3.4</code>, SQLite <code>3.49.1</code>.</li>
+    <li><b>Database Configurations Used:</b> (1) <i>Pytest &amp; API Latency:</i> in-memory SQLite <code>3.49.1</code> (<code>StaticPool</code>, seeded per run); (2) <i>Scaling &amp; Baseline Trials:</i> pure Python <code>SimpleNamespace</code> pools (isolating algorithm CPU/heap from DB I/O); (3) <i>Cloud Telemetry:</i> Neon Serverless PostgreSQL <code>18.7</code> (AWS US East 2 Ohio, SSL + <code>pool_pre_ping=True</code>).</li>
+    <li><b>Candidate Pool Generation:</b> Each synthetic candidate samples 2&ndash;5 unique skills from the 16 canonical skills (uniform proficiencies: <code>beginner</code>/<code>intermediate</code>/<code>advanced</code>), 1&ndash;3 domains from 5 categories, 1&ndash;2 roles from 7 <code>ROLE_CATEGORIES</code>, and 1 availability from <code>[flexible, weekdays, weekends, limited]</code>. Scaling pools (<i>N</i>=4, 50, 500, 1000) used seed <code>42</code> across 10 iterations.</li>
+    <li><b>Baseline Comparison Protocol (Seed <code>2026</code>):</b> Across 20 independent trials (<i>N</i>=100 candidates/trial, Top-5 selection = 100 selections/method), each trial samples 2 target categories, 2 target domains, and 1 team mode. Strategies: <b>Weighted-v1</b> sorts by <code>(-score, full_name)</code>; <b>Skills-Only</b> sorts by <code>(-F1, -F2, full_name)</code>; <b>Random</b> samples <i>k</i>=5 without replacement. Composite Score uses <code>100*(0.40F1 + 0.15F2 + 0.20F3 + 0.10F4 + 0.15F5)</code> (measuring multi-factor balance rather than human-labeled Precision@5).</li>
+  </ul>
+
   <h2 class="sub-head">6.1 Matchmaking Scaling &amp; Peak Memory <span class="badge-tag tag-meas">Measured</span></h2>
   <table>
     <thead>
