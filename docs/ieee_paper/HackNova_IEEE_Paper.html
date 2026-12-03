@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HackNova IEEE Research Paper</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.64in 0.60in 0.66in 0.60in;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 8.5pt;
+      color: #333;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 9.3pt;
+    line-height: 1.27;
+    color: #111;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* Title & Author Block (Full Width IEEEtran Header) */
+  .title-block {
+    text-align: center;
+    margin-bottom: 10pt;
+    padding-bottom: 4pt;
+  }
+
+  .paper-title {
+    font-size: 20pt;
+    font-weight: normal;
+    line-height: 1.18;
+    margin: 0 0 10pt 0;
+    color: #000;
+    letter-spacing: -0.2px;
+  }
+
+  .authors-grid {
+    display: flex;
+    justify-content: center;
+    gap: 28pt;
+    flex-wrap: wrap;
+    font-size: 9.5pt;
+    line-height: 1.28;
+    margin-bottom: 4pt;
+  }
+
+  .author-col {
+    text-align: center;
+  }
+
+  .author-name {
+    font-size: 10.5pt;
+    font-weight: normal;
+  }
+
+  .author-affil {
+    font-style: italic;
+    font-size: 8.5pt;
+    color: #222;
+  }
+
+  .author-email {
+    font-family: "Courier New", monospace;
+    font-size: 8pt;
+    color: #333;
+  }
+
+  /* Two-Column Body */
+  .two-col {
+    column-count: 2;
+    column-gap: 0.24in;
+    column-fill: balance;
+  }
+
+  /* Abstract & Index Terms */
+  .abstract-box {
+    margin-bottom: 9pt;
+    font-size: 9pt;
+    line-height: 1.28;
+  }
+
+  .abstract-title {
+    font-weight: bold;
+    font-style: italic;
+  }
+
+  .index-terms {
+    margin-bottom: 10pt;
+    font-size: 9pt;
+    line-height: 1.28;
+  }
+
+  .index-title {
+    font-weight: bold;
+    font-style: italic;
+  }
+
+  /* Headings */
+  h2.ieee-sec {
+    font-size: 10pt;
+    font-weight: normal;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.4px;
+    margin: 11pt 0 5pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  h3.ieee-subsec {
+    font-size: 9.5pt;
+    font-weight: normal;
+    font-style: italic;
+    margin: 7pt 0 3pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 5.5pt 0;
+    text-indent: 1em;
+  }
+
+  p.no-indent {
+    text-indent: 0;
+  }
+
+  ul, ol {
+    margin: 3pt 0 6pt 0;
+    padding-left: 14pt;
+  }
+
+  li {
+    margin-bottom: 2.5pt;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8pt;
+    background: #f5f5f5;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  pre.code-block {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 7.2pt;
+    line-height: 1.25;
+    background: #fafafa;
+    border: 0.6pt solid #bbb;
+    padding: 4pt 5pt;
+    margin: 4pt 0 6pt 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    text-align: left;
+    break-inside: avoid;
+  }
+
+  /* Equations */
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5pt 0;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  .eq-math {
+    flex: 1;
+    text-align: center;
+    font-style: italic;
+  }
+
+  .eq-num {
+    font-size: 9pt;
+    padding-left: 6pt;
+  }
+
+  /* Figures & Tables */
+  figure, .table-wrap {
+    margin: 7pt 0 8pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+
+  .table-caption {
+    font-size: 8pt;
+    text-transform: uppercase;
+    margin-bottom: 3.5pt;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .fig-caption {
+    font-size: 8pt;
+    margin-top: 3.5pt;
+    text-align: left;
+    line-height: 1.22;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.6pt;
+    line-height: 1.22;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 2.5pt 3.5pt;
+    border-bottom: 0.5pt solid #ccc;
+    vertical-align: top;
+  }
+
+  thead th {
+    border-top: 1.1pt solid #000;
+    border-bottom: 0.8pt solid #000;
+    font-weight: bold;
+    background: #f7f7f7;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 1.1pt solid #000;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ctr {
+    text-align: center;
+  }
+
+  /* Screenshot Placeholder Box */
+  .ss-placeholder {
+    border: 1.2pt dashed #555;
+    background: #f8f9fb;
+    padding: 16pt 10pt;
+    text-align: center;
+    color: #333;
+    font-size: 8pt;
+    line-height: 1.35;
+  }
+
+  .ss-placeholder strong {
+    display: block;
+    font-size: 8.5pt;
+    color: #000;
+    margin-bottom: 3pt;
+  }
+
+  /* References */
+  .refs {
+    font-size: 8pt;
+    line-height: 1.24;
+    text-align: left;
+  }
+
+  .ref-item {
+    display: flex;
+    gap: 5pt;
+    margin-bottom: 3.5pt;
+  }
+
+  .ref-num {
+    min-width: 16pt;
+  }
+</style>
+</head>
+<body>
+
+  <!-- TITLE BLOCK -->
+  <div class="title-block">
+    <h1 class="paper-title">HackNova: An Autonomous Hackathon Operating Platform with Deterministic Multi-Factor Teammate Matchmaking and LLM-Powered Sprint Copilot</h1>
+    <div class="authors-grid">
+      <div class="author-col">
+        <div class="author-name">Atharv Sachin Bawage</div>
+        <div class="author-affil">Dept. of Computer Science &amp; Engineering (AI)<br>Vishwakarma Institute of Information Technology, Pune, India</div>
+        <div class="author-email">atharv.22311777@viit.ac.in</div>
+      </div>
+      <div class="author-col">
+        <div class="author-name">[Co-Author Name(s) / Faculty Guide]</div>
+        <div class="author-affil">Dept. of Computer Science &amp; Engineering (AI)<br>Vishwakarma Institute of Information Technology, Pune, India</div>
+        <div class="author-email">[coauthor.email@viit.ac.in]</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO-COLUMN IEEE BODY -->
+  <div class="two-col">
+
+    <!-- ABSTRACT -->
+    <div class="abstract-box">
+      <span class="abstract-title">Abstract&mdash;</span>Conventional hackathon platforms predominantly function as static event directories and passive submission portals, leaving team formation, technical mentorship during time-constrained sprints, and structured multi-criteria evaluation largely unsupported. This paper presents <b>HackNova</b>, an end-to-end full-stack hackathon operating platform integrating a FastAPI backend, a React 18/TypeScript frontend, a 25-table PostgreSQL/SQLite persistence layer, a deterministic multi-factor teammate recommendation engine (<code>weighted-v1</code>), and a Groq Cloud Large Language Model (LLM) Sprint Copilot (<code>openai/gpt-oss-120b</code>) with deterministic offline fallback. First, a rule-based Natural Language Processing (NLP) skill-gap analyzer extracts required technical disciplines from problem statements and identifies unfilled team categories. Second, eligible candidates are deterministically ranked across five weighted features: category complement (40%), domain overlap (20%), skill depth (15%), preferred-role fit (15%), and schedule availability (10%). Third, the LLM copilot generates match rationales, decomposes problem statements directly into Kanban backlog tasks, and delivers context-aware engineering guidance. Verification across 131 automated pytest cases (100% passing in 186.21 s), a Vite production bundle (2,470 modules, 0 errors), live Neon PostgreSQL telemetry (43 logged AI runs), and a controlled 20-trial simulation (N=100) demonstrates that <code>weighted-v1</code> improves mean composite ranking quality to 68.00&plusmn;8.83 compared with 61.91&plusmn;11.49 for skills-only matching (+9.8%) and 31.02&plusmn;18.49 for random selection (+119.2%), while scoring 1,000 candidates in 403.755 ms using 885.83 KB peak traced memory.
+    </div>
+
+    <!-- INDEX TERMS -->
+    <div class="index-terms">
+      <span class="index-title">Index Terms&mdash;</span>Hackathon operating platform, teammate recommendation, skill-gap analysis, deterministic multi-factor scoring, Large Language Model (LLM), Groq API, FastAPI, weighted rubric evaluation.
+    </div>
+
+    <!-- SECTION I -->
+    <h2 class="ieee-sec">I. Introduction</h2>
+    <p class="no-indent">Hackathons serve as intensive collaborative venues where multidisciplinary student and professional squads conceptualize, architect, and deliver software prototypes within 24&ndash;72 hours. Despite rapid growth in global participation, existing platforms such as Devpost, Devfolio, Unstop, and HackerEarth act primarily as registration listings and final submission forms. Consequently, four persistent operational bottlenecks undermine participant outcomes and organizer oversight:</p>
+    <ol>
+      <li><b>Fragmented Squad Formation:</b> Solo builders struggle to identify peers possessing complementary skills across external chat channels (e.g., Discord or Slack), frequently resulting in imbalanced teams or drop-offs prior to sprint kickoff.</li>
+      <li><b>Unstructured Sprint Execution:</b> Once an event begins, teams must scatter across disconnected external Kanban boards, shared documents, and ad-hoc mentor queues, while organizers lose real-time progress visibility.</li>
+      <li><b>High-Latency Technical Ambiguity:</b> Novice teams spend disproportionate time translating open-ended challenge specifications into concrete database models, API endpoints, and prioritized sprint tasks.</li>
+      <li><b>Subjective Deliverable Evaluation:</b> Basic URL dropboxes and generic star ratings omit weighted rubric criteria, producing opaque judging outcomes and delayed leaderboard publication.</li>
+    </ol>
+    <p>To overcome these limitations, we designed and implemented <b>HackNova</b>, an integrated innovation operating engine engineered across seven functional modules. Rather than deploying memory-intensive neural recommenders that exhibit cold-start instability and opaque rankings, HackNova combines an explainable, deterministic five-feature teammate matchmaker with high-speed generative AI sprint assistance and structured multi-judge rubric scoring.</p>
+    <p>The principal technical contributions of this work are summarized as follows:</p>
+    <ul>
+      <li>An end-to-end decoupled architecture uniting a React 18/TypeScript client, a 77-route FastAPI REST backend, and a normalized 25-table relational database deployed on Neon Serverless PostgreSQL, Render, and Vercel.</li>
+      <li>A deterministic NLP skill-gap parser and five-factor candidate scoring model (<code>weighted-v1</code>) executing in sub-20 ms for 50-candidate pools with full feature-level explainability and database audit logging.</li>
+      <li>A fault-tolerant Groq Cloud LLM copilot (<code>openai/gpt-oss-120b</code>) supporting natural-language match explanations, automated JSON-to-Kanban task decomposition, and 6-turn contextual sprint chat, backed by an offline deterministic stub.</li>
+      <li>Empirical verification spanning 131 automated unit/integration tests, API micro-benchmarks, scaling latency and memory traces, and controlled ablation trials against skills-only and random baselines.</li>
+    </ul>
+
+    <!-- SECTION II -->
+    <h2 class="ieee-sec">II. Comparative Platform Analysis</h2>
+    <p class="no-indent">Table I contrasts HackNova against established hackathon ecosystems across core workflow dimensions. All HackNova capabilities listed are directly implemented in the repository; however, as audited in Section V, public marketing pages for partner companies (<code>VERIFIED_COMPANIES</code>) and showcase highlights (<code>SHOWCASE_PROJECTS</code>) currently serve curated frontend datasets, whereas active hackathon directories, workspaces, submissions, and event leaderboards are dynamically backed by PostgreSQL.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table I: Functional Comparison of Hackathon Platforms</div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:26%">Capability</th>
+            <th style="width:24%">Devpost / Devfolio</th>
+            <th style="width:24%">Unstop / Contest Portals</th>
+            <th style="width:26%">HackNova (Implemented)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Core Paradigm</b></td>
+            <td>Event listing &amp; archive</td>
+            <td>Registration &amp; quiz portal</td>
+            <td>Full sprint operating engine</td>
+          </tr>
+          <tr>
+            <td><b>Teammate Matching</b></td>
+            <td>Manual forum / Discord</td>
+            <td>Basic profile directory</td>
+            <td>5-factor ML + skill-gap score</td>
+          </tr>
+          <tr>
+            <td><b>Sprint Workspace</b></td>
+            <td>None (external tools)</td>
+            <td>None</td>
+            <td>Built-in Kanban, notes, checklists</td>
+          </tr>
+          <tr>
+            <td><b>24/7 AI Mentorship</b></td>
+            <td>Human mentors only</td>
+            <td>None</td>
+            <td>Groq LLM Copilot + stub fallback</td>
+          </tr>
+          <tr>
+            <td><b>Submissions</b></td>
+            <td>Static asset links</td>
+            <td>File / URL upload</td>
+            <td>Multi-asset JSON + activity log</td>
+          </tr>
+          <tr>
+            <td><b>Judging &amp; Ranks</b></td>
+            <td>Ad-hoc / offline sheets</td>
+            <td>Score upload</td>
+            <td>Weighted 1&ndash;10 rubric &amp; podium</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION III -->
+    <h2 class="ieee-sec">III. System Architecture &amp; Database Design</h2>
+    <p class="no-indent">HackNova adopts a decoupled three-tier web architecture with clean separation between public guest discovery and JWT-authenticated squad/admin workflows.</p>
+
+    <figure>
+      <svg viewBox="0 0 540 245" width="100%" xmlns="http://www.w3.org/2000/svg" style="border:0.7pt solid #888;background:#fcfcfd;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#222"/>
+          </marker>
+        </defs>
+        <!-- Client Tier -->
+        <rect x="10" y="10" width="520" height="52" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="1"/>
+        <text x="270" y="24" text-anchor="middle" font-family="Times New Roman, serif" font-size="9.5" font-weight="bold" fill="#1e1b4b">Presentation Layer: React 18 + TypeScript + Vite 6 (Vercel CDN)</text>
+        <rect x="24" y="31" width="232" height="23" rx="3" fill="#fff" stroke="#6366f1" stroke-width="0.8"/>
+        <text x="140" y="45.5" text-anchor="middle" font-family="Times New Roman, serif" font-size="8.2">Public Discovery (Home, Hackathons, Leaderboard)</text>
+        <rect x="284" y="31" width="232" height="23" rx="3" fill="#fff" stroke="#6366f1" stroke-width="0.8"/>
+        <text x="400" y="45.5" text-anchor="middle" font-family="Times New Roman, serif" font-size="8.2">Protected Workspace (Matchmaker, Kanban, Copilot, Admin)</text>
+
+        <!-- Arrows Client -> Backend -->
+        <line x1="270" y1="62" x2="270" y2="82" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+        <text x="336" y="75" font-family="Courier New, monospace" font-size="7.2" fill="#333">REST JSON + Bearer JWT</text>
+
+        <!-- Backend Tier -->
+        <rect x="10" y="84" width="520" height="86" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1"/>
+        <text x="270" y="98" text-anchor="middle" font-family="Times New Roman, serif" font-size="9.5" font-weight="bold" fill="#0f172a">Application Layer: FastAPI 0.115 + Uvicorn (Render Container)</text>
+
+        <rect x="20" y="106" width="114" height="54" rx="3" fill="#fff" stroke="#475569" stroke-width="0.8"/>
+        <text x="77" y="121" text-anchor="middle" font-family="Times New Roman, serif" font-size="8.2" font-weight="bold">Auth &amp; RBAC</text>
+        <text x="77" y="133" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">HS256 JWT + Bcrypt</text>
+        <text x="77" y="144" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">Student / Admin Roles</text>
+        <text x="77" y="154" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">Team &amp; Write Guards</text>
+
+        <rect x="148" y="106" width="122" height="54" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="0.9"/>
+        <text x="209" y="121" text-anchor="middle" font-family="Times New Roman, serif" font-size="8.2" font-weight="bold">ML Matchmaking</text>
+        <text x="209" y="133" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">skill_gap.py (NLP Rules)</text>
+        <text x="209" y="144" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">scoring.py (weighted-v1)</text>
+        <text x="209" y="154" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">5-Feature Scorer</text>
+
+        <rect x="284" y="106" width="118" height="54" rx="3" fill="#fff" stroke="#0d9488" stroke-width="0.9"/>
+        <text x="343" y="121" text-anchor="middle" font-family="Times New Roman, serif" font-size="8.2" font-weight="bold">AI Copilot Service</text>
+        <text x="343" y="133" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">llm.py (HTTPX Client)</text>
+        <text x="343" y="144" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">Match / Tasks / Chat</text>
+        <text x="343" y="154" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">Offline Stub Fallback</text>
+
+        <rect x="416" y="106" width="104" height="54" rx="3" fill="#fff" stroke="#b45309" stroke-width="0.8"/>
+        <text x="468" y="121" text-anchor="middle" font-family="Times New Roman, serif" font-size="8.2" font-weight="bold">Workspace &amp; Judge</text>
+        <text x="468" y="133" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">Kanban, Notes, Logs</text>
+        <text x="468" y="144" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">Submissions &amp; Rubrics</text>
+        <text x="468" y="154" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.4">Live Leaderboard</text>
+
+        <!-- Arrows Backend -> Data & Groq -->
+        <line x1="145" y1="170" x2="145" y2="192" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+        <line x1="402" y1="170" x2="402" y2="192" stroke="#222" stroke-width="1" marker-end="url(#arr)"/>
+        <text x="151" y="184" text-anchor="start" font-family="Courier New, monospace" font-size="7" fill="#333">SQLAlchemy 2.0 + psycopg3</text>
+        <text x="396" y="184" text-anchor="end" font-family="Courier New, monospace" font-size="7" fill="#333">HTTPS POST (12s timeout)</text>
+
+        <!-- Storage & External AI -->
+        <rect x="20" y="194" width="250" height="41" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+        <text x="145" y="210" text-anchor="middle" font-family="Times New Roman, serif" font-size="8.8" font-weight="bold" fill="#065f46">Neon Serverless PostgreSQL (25 Tables)</text>
+        <text x="145" y="224" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.6" fill="#065f46">Alembic Migrations (0001&ndash;0005) | Local Dev: SQLite</text>
+
+        <rect x="284" y="194" width="236" height="41" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+        <text x="402" y="210" text-anchor="middle" font-family="Times New Roman, serif" font-size="8.8" font-weight="bold" fill="#9a3412">Groq Cloud Inference API</text>
+        <text x="402" y="224" text-anchor="middle" font-family="Times New Roman, serif" font-size="7.6" fill="#9a3412">Model: openai/gpt-oss-120b (temp=0.2)</text>
+      </svg>
+      <div class="fig-caption"><b>Fig. 1.</b> HackNova decoupled three-tier architecture connecting the React/Vite client, FastAPI application services, 25-table Neon PostgreSQL database, and Groq Cloud inference API.</div>
+    </figure>
+
+    <h3 class="ieee-subsec">A. Authentication, RBAC &amp; API Surface</h3>
+    <p class="no-indent">Backend route handling spans <b>77 FastAPI routes</b> across ten modular routers (<code>auth</code>, <code>users</code>, <code>admin</code>, <code>hackathons</code>, <code>teams</code>, <code>students</code>, <code>projects</code>, <code>dashboard</code>, <code>ai</code>, and <code>submissions</code>). Credentials are salted and hashed using <code>passlib</code> with <code>bcrypt</code> (incorporating an explicit <code>bcrypt.__about__.__version__</code> compatibility guard for Python 3.12). Session tokens are encoded as HS256 JWTs carrying <code>sub</code> (UUID) and <code>role</code> claims with 60-minute standard expiration or 10,080-minute (7-day) extended expiration. Production startup validation in <code>config.py</code> rejects default JWT secrets, secrets shorter than 32 characters, or empty CORS configurations. Role-Based Access Control (RBAC) enforces <code>student</code> vs. <code>admin</code> privileges via <code>get_current_user</code> and <code>require_admin</code> dependencies, alongside team-membership checks (<code>_check_team_membership</code>) and write-access guards (<code>check_project_access</code>).</p>
+
+    <h3 class="ieee-subsec">B. Normalized Database Schema (25 Tables)</h3>
+    <p class="no-indent">Introspection of SQLAlchemy <code>Base.metadata.tables</code> confirms exactly <b>25 relational tables</b> managed by five Alembic revisions (<code>0001_part1_foundation</code> through <code>0005_submissions_and_judging</code>):</p>
+    <ul>
+      <li><b>Identity &amp; Talent (7 tables):</b> <code>users</code>, <code>profiles</code>, <code>skills</code>, <code>user_skills</code>, <code>user_preferred_roles</code>, <code>user_domain_interests</code>, <code>previous_projects</code>.</li>
+      <li><b>Events &amp; Rubrics (4 tables):</b> <code>hackathons</code>, <code>hackathon_domains</code>, <code>hackathon_problems</code>, <code>judging_criteria</code>.</li>
+      <li><b>Squads (4 tables):</b> <code>teams</code>, <code>team_members</code>, <code>team_problem_selections</code>, <code>team_invites</code>.</li>
+      <li><b>Workspace Execution (6 tables):</b> <code>projects</code>, <code>milestones</code>, <code>tasks</code>, <code>activity_logs</code>, <code>project_notes</code>, <code>checklist_items</code>.</li>
+      <li><b>AI Telemetry (2 tables):</b> <code>ai_runs</code>, <code>ai_feedback</code>.</li>
+      <li><b>Judging (2 tables):</b> <code>project_evaluations</code>, <code>criterion_scores</code>.</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 540 165" width="100%" xmlns="http://www.w3.org/2000/svg" style="border:0.7pt solid #888;background:#fff;">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#222"/>
+          </marker>
+        </defs>
+        <!-- Row 1: Matchmaking Flow -->
+        <text x="10" y="14" font-family="Times New Roman, serif" font-size="8" font-weight="bold">(a) Matchmaking Pipeline</text>
+        <rect x="10" y="20" width="92" height="32" rx="3" fill="#f3e8ff" stroke="#7e22ce" stroke-width="0.8"/>
+        <text x="56" y="34" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Tokenize Problem</text>
+        <text x="56" y="44" text-anchor="middle" font-size="6.8" font-family="Courier New, monospace">req_technologies</text>
+
+        <line x1="102" y1="36" x2="117" y2="36" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="119" y="20" width="92" height="32" rx="3" fill="#f3e8ff" stroke="#7e22ce" stroke-width="0.8"/>
+        <text x="165" y="34" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Skill-Gap Analysis</text>
+        <text x="165" y="44" text-anchor="middle" font-size="6.8" font-family="Courier New, monospace">derive C_target</text>
+
+        <line x1="211" y1="36" x2="226" y2="36" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="228" y="20" width="94" height="32" rx="3" fill="#f3e8ff" stroke="#7e22ce" stroke-width="0.8"/>
+        <text x="275" y="34" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Filter &amp; Score F1..F5</text>
+        <text x="275" y="44" text-anchor="middle" font-size="6.8" font-family="Courier New, monospace">weighted-v1</text>
+
+        <line x1="322" y1="36" x2="337" y2="36" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="339" y="20" width="90" height="32" rx="3" fill="#f3e8ff" stroke="#7e22ce" stroke-width="0.8"/>
+        <text x="384" y="34" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Deterministic Sort</text>
+        <text x="384" y="44" text-anchor="middle" font-size="6.8" font-family="Courier New, monospace">(-score,name,id)</text>
+
+        <line x1="429" y1="36" x2="444" y2="36" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="446" y="20" width="84" height="32" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="0.8"/>
+        <text x="488" y="34" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Log AIRun +</text>
+        <text x="488" y="44" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Top-3 Reasons</text>
+
+        <!-- Row 2: Copilot Flow -->
+        <text x="10" y="72" font-family="Times New Roman, serif" font-size="8" font-weight="bold">(b) AI Copilot &amp; Fallback Pipeline</text>
+        <rect x="10" y="78" width="110" height="32" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="0.8"/>
+        <text x="65" y="92" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Context Prompt Builder</text>
+        <text x="65" y="102" text-anchor="middle" font-size="6.8" font-family="Courier New, monospace">problem + history[-6:]</text>
+
+        <line x1="120" y1="94" x2="136" y2="94" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="138" y="78" width="118" height="32" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="0.8"/>
+        <text x="197" y="92" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Groq API Call (12s max)</text>
+        <text x="197" y="102" text-anchor="middle" font-size="6.8" font-family="Courier New, monospace">openai/gpt-oss-120b</text>
+
+        <line x1="256" y1="94" x2="274" y2="94" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="276" y="78" width="118" height="32" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="0.8"/>
+        <text x="335" y="92" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">On Err/Timeout: Stub</text>
+        <text x="335" y="102" text-anchor="middle" font-size="6.8" font-family="Courier New, monospace">_generate_stub_response</text>
+
+        <line x1="394" y1="94" x2="412" y2="94" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="414" y="78" width="116" height="32" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="0.8"/>
+        <text x="472" y="92" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Insert Kanban Tasks</text>
+        <text x="472" y="102" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">&amp; Persist AIRun</text>
+
+        <!-- Row 3: Submission & Judging Flow -->
+        <text x="10" y="128" font-family="Times New Roman, serif" font-size="8" font-weight="bold">(c) Submission &amp; Judging Pipeline</text>
+        <rect x="10" y="134" width="145" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+        <text x="82" y="149" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Squad Submit (Repo/Demo/Video)</text>
+        <line x1="155" y1="146" x2="174" y2="146" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="176" y="134" width="160" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+        <text x="256" y="149" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Admin Rubric Score (1-10 * weight)</text>
+        <line x1="336" y1="146" x2="355" y2="146" stroke="#222" marker-end="url(#arr2)"/>
+        <rect x="357" y="134" width="173" height="24" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="0.8"/>
+        <text x="443" y="149" text-anchor="middle" font-size="7.3" font-family="Times New Roman, serif">Public Leaderboard &amp; Podium Badges</text>
+      </svg>
+      <div class="fig-caption"><b>Fig. 2.</b> End-to-end execution pipelines for (a) deterministic matchmaking, (b) Groq LLM copilot with offline fallback, and (c) submission and weighted judging.</div>
+    </figure>
+
+    <!-- SCREENSHOT PLACEHOLDER 1 -->
+    <figure>
+      <div class="ss-placeholder">
+        <strong>[Insert Application Screenshot &mdash; Fig. 3]</strong>
+        Capture from live deployment: <i>Landing Page Hero &amp; Hackathon Discovery / AI Matchmaker Squad View</i>.<br>
+        (Note: Live automated browser capture was unavailable due to disabled Chrome remote debugging on port 9222.)
+      </div>
+      <div class="fig-caption"><b>Fig. 3.</b> HackNova user interface showing public hackathon discovery and AI teammate matchmaking breakdown.</div>
+    </figure>
+
+    <!-- SECTION IV -->
+    <h2 class="ieee-sec">IV. Matchmaking &amp; AI Copilot Methodology</h2>
+
+    <h3 class="ieee-subsec">A. Skill-Gap Analysis &amp; Preprocessing</h3>
+    <p class="no-indent">Implemented in <code>backend/app/services/ai/skill_gap.py</code>, <code>tokenize_technologies()</code> protects domain slash terms (<code>ai/ml</code>, <code>ui/ux</code>, <code>ci/cd</code>) via regex placeholders before splitting comma-, semicolon-, and slash-delimited requirement strings. Each token passes through <code>resolve_tech_term()</code>: first checking <code>TECH_ALIAS_MAP</code> (29 aliases such as <code>reactjs</code>&rarr;<code>React</code>, <code>postgres</code>&rarr;<code>PostgreSQL</code>) against the 16 canonical skills in <code>skills</code>, and second scanning <code>KEYWORD_CATEGORY_MAP</code> (29 keywords sorted longest-first with whole-word boundary matching, e.g., <code>dashboards</code>&rarr;<code>Frontend</code>, <code>time-series</code>&rarr;<code>Data</code>). Team category strengths sum member proficiency weights (1, 2, or 3) across seven disciplines (<code>Frontend</code>, <code>Backend</code>, <code>AI/ML</code>, <code>UI/UX</code>, <code>Data</code>, <code>Product</code>, <code>Presentation</code>). Finally, <code>determine_c_target()</code> derives the target gap set <i>C</i><sub>target</sub> using a deterministic priority cascade: (a) missing/partial problem requirement categories, (b) zero-strength categories, (c) thin categories (strength &lt; 3), or (d) all seven categories.</p>
+
+    <h3 class="ieee-subsec">B. Deterministic Five-Factor Scoring Formula</h3>
+    <p class="no-indent">In <code>backend/app/services/ai/scoring.py</code> (lines 45&ndash;212), eligible student users (active students not in the querying team and not active on another squad within the same <code>hackathon_id</code>, having at least one skill) are evaluated by <code>score_candidate()</code>:</p>
+
+    <div class="eq-row">
+      <div class="eq-math">Score(u) = round(100 &times; (0.40F<sub>1</sub> + 0.15F<sub>2</sub> + 0.20F<sub>3</sub> + 0.10F<sub>4</sub> + 0.15F<sub>5</sub>), 1)</div>
+      <div class="eq-num">(1)</div>
+    </div>
+
+    <p class="no-indent">Feature terms are normalized to [0, 1]:</p>
+    <ul>
+      <li><b>Category Complement (F<sub>1</sub>, w = 0.40):</b> Per-category skill sum capped at 3.0 and averaged across |C<sub>target</sub>|: <i>F</i><sub>1</sub> = (1/|C<sub>target</sub>|) &Sigma;<sub>c</sub> min(1.0, &Sigma;<sub>s&isin;Skills(u,c)</sub> w(s) / 3.0).</li>
+      <li><b>Skill Depth (F<sub>2</sub>, w = 0.15):</b> Mean normalized proficiency weight across candidate skills falling in <i>C</i><sub>target</sub>: &Sigma;w(s) / (3.0 &times; |S<sub>gap</sub>|).</li>
+      <li><b>Domain Overlap (F<sub>3</sub>, w = 0.20):</b> Ratio min(1.0, |D(u) &cap; D<sub>target</sub>| / |D<sub>target</sub>|), defaulting to 0.5 when target domains are empty.</li>
+      <li><b>Availability Compatibility (F<sub>4</sub>, w = 0.10):</b> 1.0 for <code>flexible</code> or exact match with dominant team mode <code>M_team</code>; 0.8 for non-conflicting weekday/weekend vs. flexible; 0.5 when unset; 0.3 for <code>limited</code>; and 0.0 for opposing <code>weekdays</code> vs. <code>weekends</code>.</li>
+      <li><b>Preferred-Role Fit (F<sub>5</sub>, w = 0.15):</b> Maps preferred roles via 24 <code>CATEGORY_ALIASES</code> and computes min(1.0, |R<sub>mapped</sub>(u) &cap; C<sub>target</sub>| / |C<sub>target</sub>|).</li>
+    </ul>
+    <p>Rankings are strictly deterministic via sort key <code>(-score, full_name.lower(), str(id))</code>. Each candidate returns up to three human-readable explanation strings ranked by positive weighted contribution <i>w<sub>i</sub>F<sub>i</sub></i>. Execution telemetry (parameters, <i>C</i><sub>target</sub>, scores, and features&mdash;explicitly excluding user emails) is persisted in <code>ai_runs</code> with <code>model_version="weighted-v1"</code>.</p>
+
+    <h3 class="ieee-subsec">C. Groq Cloud LLM Copilot &amp; Judging Math</h3>
+    <p class="no-indent">Generative AI endpoints in <code>backend/app/services/ai/llm.py</code> dispatch synchronous HTTPS POST requests via <code>httpx</code> (timeout 12.0 s, <code>temperature=0.2</code>) to Groq Cloud (<code>openai/gpt-oss-120b</code>). Three operations are exposed: <code>explain_candidate_match()</code> (max 150 tokens), <code>decompose_problem_tasks()</code> (max 700 tokens, parsing strict JSON arrays and optionally populating Kanban <code>tasks</code> rows), and <code>copilot_chat_response()</code> (max 400 tokens, passing <code>history[-6:]</code>). Any non-200 HTTP response, network failure, or <code>LLM_PROVIDER="stub"</code> configuration activates <code>_generate_stub_response()</code> to maintain uninterrupted availability.</p>
+    <p>In Module 7 (<code>submissions.py</code>), project evaluations compute weighted judge scores on a 0&ndash;100 scale via:</p>
+    <div class="eq-row">
+      <div class="eq-math">TotalScore = round((&Sigma;<sub>j</sub> score<sub>j</sub> &times; weight<sub>j</sub> / &Sigma;<sub>j</sub> weight<sub>j</sub>) &times; 10, 2)</div>
+      <div class="eq-num">(2)</div>
+    </div>
+
+    <!-- SECTION V -->
+    <h2 class="ieee-sec">V. Verification &amp; Experimental Evaluation</h2>
+    <p class="no-indent">All code verification, automated testing, and micro-benchmarks reported below were executed directly against the repository on December 3, 2026.</p>
+
+    <h3 class="ieee-subsec">A. Automated Test Suite &amp; Production Build</h3>
+    <p class="no-indent">Executing <code>pytest tests -v</code> against isolated in-memory SQLite (<code>tests/conftest.py</code>) verified <b>131 passed, 0 failed</b> in <b>186.21 s</b> (Table II). Frontend compilation (<code>tsc -b &amp;&amp; vite build</code>) transformed <b>2,470 modules</b> in <b>14.55 s</b> with zero TypeScript or bundler errors (JS bundle: 1,181.76 kB raw / 319.28 kB gzip; CSS: 72.13 kB). Automated frontend browser E2E tests (e.g., Playwright or Vitest) do not currently exist in <code>frontend/package.json</code>. Introspection of the deployed Neon PostgreSQL database recorded 7 users, 7 hackathons, 2 teams, 16 Kanban tasks, and <b>43 logged <code>ai_runs</code></b> (20 teammate recommendations, 16 skill-gap checks, 5 copilot chats, and 2 task decompositions; 0 <code>ai_feedback</code> rows). Additionally, auditing <code>backend/database_snapshot_export.json</code> revealed 2 stale SQL table names (<code>workspace_tasks</code>, <code>workspace_activity_logs</code> instead of <code>tasks</code>, <code>activity_logs</code>) in that export script.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table II: Backend Pytest Suite Verification Report (131 Passed)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Test Module</th>
+            <th class="num">Passed</th>
+            <th>Verified Coverage Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>test_teams_module3.py</code></td><td class="num">19</td><td>Squad creation, invites, leadership, leave</td></tr>
+          <tr><td><code>test_ai_module5a.py</code></td><td class="num">17</td><td>Aliases, scoring, exclusions, N+1, feedback</td></tr>
+          <tr><td><code>test_deploy_hardening.py</code></td><td class="num">20</td><td>DB URL normalization, prod JWT/CORS, seed guards</td></tr>
+          <tr><td><code>test_teams_module3b.py</code></td><td class="num">13</td><td>Multi-hackathon participation, AI search scoping</td></tr>
+          <tr><td><code>test_admin_module8.py</code></td><td class="num">12</td><td>Admin RBAC, status FSM, pagination, LIKE escape</td></tr>
+          <tr><td><code>test_workspace_module4.py</code></td><td class="num">11</td><td>Kanban CRUD, drag-drop reindex, milestones</td></tr>
+          <tr><td><code>test_execution_module6.py</code></td><td class="num">9</td><td>Checklists, notes CRUD, activity audit log</td></tr>
+          <tr><td><code>test_hackathon_discovery.py</code></td><td class="num">7</td><td>Filters, visibility rules, problem selection, host</td></tr>
+          <tr><td><code>test_part1.py</code></td><td class="num">7</td><td>Auth register/login, JWT, onboarding completion</td></tr>
+          <tr><td><code>test_stable_pagination_order.py</code></td><td class="num">6</td><td>Multi-page deterministic ordering stability</td></tr>
+          <tr><td><code>test_ai_module5b.py</code></td><td class="num">5</td><td>Explain match, decompose tasks, copilot chat</td></tr>
+          <tr><td><code>test_module7_judging.py</code></td><td class="num">5</td><td>Deliverables, judge rubrics, leaderboard ranks</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="ieee-subsec">B. Seeded Matchmaking Case Study</h3>
+    <p class="no-indent">Evaluating seeded squad <i>Signal Room</i> (members Aditi Sharma and Rahul Mehta; category strengths: Frontend=9, Backend=9, AI/ML=2, UI/UX=2, Data=0) on required technologies <code>"Python, maps, time-series, role-based dashboards"</code> resolved Python, maps (Frontend), and dashboards (Frontend) as covered, isolating <code>time-series</code> (<code>Data</code>, strength 0) as missing (<i>C</i><sub>target</sub> = <code>["Data"]</code>, <code>M_team="flexible"</code>, <i>D</i><sub>target</sub> = <code>{"healthcare", "civic tech"}</code>). Table III presents the measured candidate scores on unassigned seeded students.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table III: Measured Seeded Matchmaking Output (Signal Room)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th class="num">Score</th>
+            <th class="num">F<sub>1</sub></th>
+            <th class="num">F<sub>2</sub></th>
+            <th class="num">F<sub>3</sub></th>
+            <th class="num">F<sub>4</sub></th>
+            <th class="num">F<sub>5</sub></th>
+            <th>Top Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Meera Iyer</td><td class="num"><b>88.0</b></td><td class="num">1.0</td><td class="num">1.0</td><td class="num">0.5</td><td class="num">0.8</td><td class="num">1.0</td><td>Covers missing Data skills</td>
+          </tr>
+          <tr>
+            <td>Kabir Joshi</td><td class="num">20.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.5</td><td class="num">1.0</td><td class="num">0.0</td><td>Strong interest in Civic Tech</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="ieee-subsec">C. Baseline Ablation Experiment (Controlled Simulation)</h3>
+    <p class="no-indent">To evaluate multi-criteria ranking balance, we executed a controlled simulation across 20 randomized trials (seed <code>2026</code>), sampling pools of <i>N</i>=100 synthetic candidates against random 2-category target gaps and selecting the Top-5 candidates using: (1) <b>Weighted-v1</b>, (2) <b>Skills-Only</b> (sorting purely by <i>F</i><sub>1</sub> then <i>F</i><sub>2</sub>), and (3) <b>Random Selection</b>. As shown in Table IV and Fig. 4, Skills-Only achieves higher raw skill-gap overlap (0.793 vs. 0.682) but degrades Domain Overlap (0.385 vs. 0.690), Availability (0.556 vs. 0.778), and Role Fit (0.265 vs. 0.410). Weighted-v1 yields a <b>+9.8%</b> higher mean composite score than Skills-Only and <b>+119.2%</b> over Random.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table IV: Top-5 Candidate Quality Comparison (20 Trials, N=100)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th class="num">Composite Score</th>
+            <th class="num">F<sub>1</sub></th>
+            <th class="num">F<sub>2</sub></th>
+            <th class="num">F<sub>3</sub></th>
+            <th class="num">F<sub>4</sub></th>
+            <th class="num">F<sub>5</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Weighted-v1</b></td><td class="num"><b>68.00 &plusmn; 8.83</b></td><td class="num">0.682</td><td class="num"><b>0.867</b></td><td class="num"><b>0.690</b></td><td class="num"><b>0.778</b></td><td class="num"><b>0.410</b></td></tr>
+          <tr><td>Skills-Only</td><td class="num">61.91 &plusmn; 11.49</td><td class="num"><b>0.793</b></td><td class="num">0.863</td><td class="num">0.385</td><td class="num">0.556</td><td class="num">0.265</td></tr>
+          <tr><td>Random</td><td class="num">31.02 &plusmn; 18.49</td><td class="num">0.248</td><td class="num">0.372</td><td class="num">0.330</td><td class="num">0.651</td><td class="num">0.160</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 360 155" width="100%" xmlns="http://www.w3.org/2000/svg" style="border:0.6pt solid #999;background:#fff;">
+        <!-- Axes -->
+        <line x1="42" y1="125" x2="345" y2="125" stroke="#222" stroke-width="0.9"/>
+        <line x1="42" y1="15" x2="42" y2="125" stroke="#222" stroke-width="0.9"/>
+        <!-- Gridlines 0.25, 0.50, 0.75, 1.00 (height=100px for 1.0 -> y=125 - 100*v) -->
+        <line x1="42" y1="100" x2="345" y2="100" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <line x1="42" y1="75" x2="345" y2="75" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <line x1="42" y1="50" x2="345" y2="50" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <line x1="42" y1="25" x2="345" y2="25" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <text x="38" y="128" text-anchor="end" font-size="7" font-family="Times New Roman">0.0</text>
+        <text x="38" y="78" text-anchor="end" font-size="7" font-family="Times New Roman">0.5</text>
+        <text x="38" y="28" text-anchor="end" font-size="7" font-family="Times New Roman">1.0</text>
+        <!-- Legend -->
+        <rect x="65" y="6" width="8" height="7" fill="#6d28d9"/><text x="76" y="12" font-size="7" font-family="Times New Roman">Weighted-v1</text>
+        <rect x="140" y="6" width="8" height="7" fill="#0284c7"/><text x="151" y="12" font-size="7" font-family="Times New Roman">Skills-Only</text>
+        <rect x="210" y="6" width="8" height="7" fill="#9ca3af"/><text x="221" y="12" font-size="7" font-family="Times New Roman">Random</text>
+
+        <!-- Groups: Score/100, F1, F3, F4, F5 (5 groups x 58px starting x=52) -->
+        <!-- Group 1: Composite/100 (0.680, 0.619, 0.310) -->
+        <rect x="52" y="57.0" width="12" height="68.0" fill="#6d28d9"/>
+        <rect x="65" y="63.1" width="12" height="61.9" fill="#0284c7"/>
+        <rect x="78" y="94.0" width="12" height="31.0" fill="#9ca3af"/>
+        <text x="71" y="137" text-anchor="middle" font-size="7.2" font-family="Times New Roman">Norm.Score</text>
+
+        <!-- Group 2: F1 (0.682, 0.793, 0.248) -->
+        <rect x="112" y="56.8" width="12" height="68.2" fill="#6d28d9"/>
+        <rect x="125" y="45.7" width="12" height="79.3" fill="#0284c7"/>
+        <rect x="138" y="100.2" width="12" height="24.8" fill="#9ca3af"/>
+        <text x="131" y="137" text-anchor="middle" font-size="7.2" font-family="Times New Roman">F1 (Gap)</text>
+
+        <!-- Group 3: F3 (0.690, 0.385, 0.330) -->
+        <rect x="172" y="56.0" width="12" height="69.0" fill="#6d28d9"/>
+        <rect x="185" y="86.5" width="12" height="38.5" fill="#0284c7"/>
+        <rect x="198" y="92.0" width="12" height="33.0" fill="#9ca3af"/>
+        <text x="191" y="137" text-anchor="middle" font-size="7.2" font-family="Times New Roman">F3 (Domain)</text>
+
+        <!-- Group 4: F4 (0.778, 0.556, 0.651) -->
+        <rect x="232" y="47.2" width="12" height="77.8" fill="#6d28d9"/>
+        <rect x="245" y="69.4" width="12" height="55.6" fill="#0284c7"/>
+        <rect x="258" y="59.9" width="12" height="65.1" fill="#9ca3af"/>
+        <text x="251" y="137" text-anchor="middle" font-size="7.2" font-family="Times New Roman">F4 (Avail)</text>
+
+        <!-- Group 5: F5 (0.410, 0.265, 0.160) -->
+        <rect x="292" y="84.0" width="12" height="41.0" fill="#6d28d9"/>
+        <rect x="305" y="98.5" width="12" height="26.5" fill="#0284c7"/>
+        <rect x="318" y="109.0" width="12" height="16.0" fill="#9ca3af"/>
+        <text x="311" y="137" text-anchor="middle" font-size="7.2" font-family="Times New Roman">F5 (Role)</text>
+      </svg>
+      <div class="fig-caption"><b>Fig. 4.</b> Mean Top-5 normalized score and feature comparison across 20 randomized trials (N=100 candidates per trial).</div>
+    </figure>
+
+    <h3 class="ieee-subsec">D. Scaling, Memory &amp; API / LLM Latencies</h3>
+    <p class="no-indent">Matchmaking computation scales linearly in practice up to 1,000 candidates in sub-second time with less than 1 MB of Python heap allocation (Table V and Fig. 5), confirming suitability for 512 MB free-tier containers. FastAPI endpoint response times (via in-process <code>TestClient</code> over seeded SQLite) and live Groq Cloud vs. offline stub calls are detailed in Table VI.</p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table V: Matchmaking Scaling Latency &amp; Peak Memory (10 Iterations)</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="num">Pool Size (N)</th>
+            <th class="num">Mean (ms)</th>
+            <th class="num">Median (ms)</th>
+            <th class="num">Min&ndash;Max (ms)</th>
+            <th class="num">Peak Mem (KB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">4</td><td class="num">1.409</td><td class="num">1.290</td><td class="num">1.168&ndash;2.009</td><td class="num">5.63</td></tr>
+          <tr><td class="num">50</td><td class="num">18.093</td><td class="num">17.970</td><td class="num">17.472&ndash;18.977</td><td class="num">47.12</td></tr>
+          <tr><td class="num">500</td><td class="num">201.708</td><td class="num">206.091</td><td class="num">181.866&ndash;211.926</td><td class="num">454.45</td></tr>
+          <tr><td class="num">1,000</td><td class="num">403.755</td><td class="num">410.646</td><td class="num">372.061&ndash;429.479</td><td class="num">885.83</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 360 130" width="100%" xmlns="http://www.w3.org/2000/svg" style="border:0.6pt solid #999;background:#fff;">
+        <line x1="48" y1="102" x2="335" y2="102" stroke="#222" stroke-width="0.9"/>
+        <line x1="48" y1="14" x2="48" y2="102" stroke="#222" stroke-width="0.9"/>
+        <!-- y range 0..450ms mapped to y=102..22 (0.1778 px/ms) -->
+        <line x1="48" y1="62" x2="335" y2="62" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <line x1="48" y1="22" x2="335" y2="22" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <text x="44" y="105" text-anchor="end" font-size="7">0 ms</text>
+        <text x="44" y="65" text-anchor="end" font-size="7">225 ms</text>
+        <text x="44" y="25" text-anchor="end" font-size="7">450 ms</text>
+
+        <!-- x: N=4->55, N=50->68, N=500->195, N=1000->325 -->
+        <!-- y = 102 - (ms/450)*80 -->
+        <polyline fill="none" stroke="#6d28d9" stroke-width="1.8" points="55,101.7 68,98.8 195,66.1 325,30.2"/>
+        <circle cx="55" cy="101.7" r="2.8" fill="#6d28d9"/>
+        <circle cx="68" cy="98.8" r="2.8" fill="#6d28d9"/>
+        <circle cx="195" cy="66.1" r="2.8" fill="#6d28d9"/>
+        <circle cx="325" cy="30.2" r="2.8" fill="#6d28d9"/>
+
+        <text x="55" y="114" text-anchor="middle" font-size="7">4</text>
+        <text x="195" y="114" text-anchor="middle" font-size="7">500</text>
+        <text x="325" y="114" text-anchor="middle" font-size="7">1000</text>
+        <text x="190" y="124" text-anchor="middle" font-size="7.5" font-style="italic">Candidate Pool Size (N)</text>
+        <text x="195" y="59" text-anchor="middle" font-size="7" fill="#6d28d9">201.7 ms</text>
+        <text x="315" y="24" text-anchor="middle" font-size="7" fill="#6d28d9">403.8 ms</text>
+      </svg>
+      <div class="fig-caption"><b>Fig. 5.</b> Linear runtime scaling of candidate scoring and deterministic sorting from N=4 (1.41 ms) to N=1,000 (403.76 ms).</div>
+    </figure>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table VI: Measured API Endpoint &amp; Groq LLM Latencies</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Endpoint / Copilot Operation</th>
+            <th class="num">Measured Time</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GET /health</code> (5-run mean)</td><td class="num">1.88 ms</td><td>In-process TestClient</td></tr>
+          <tr><td><code>GET /api/hackathons</code> (5-run mean)</td><td class="num">11.15 ms</td><td>Seeded SQLite</td></tr>
+          <tr><td><code>GET .../skill-gap</code> (5-run mean)</td><td class="num">20.76 ms</td><td>Auth + DB + NLP</td></tr>
+          <tr><td><code>GET .../leaderboard</code> (5-run mean)</td><td class="num">24.35 ms</td><td>Ranked aggregation</td></tr>
+          <tr><td><code>GET .../recommendations</code> (5-run mean)</td><td class="num">26.90 ms</td><td>Full route + <code>AIRun</code> commit</td></tr>
+          <tr><td><code>POST /api/auth/login</code> (1st run)</td><td class="num">388.89 ms</td><td>Includes bcrypt hash verify</td></tr>
+          <tr><td>Groq: <code>explain_candidate_match</code></td><td class="num">1,649.7 ms</td><td>Live <code>openai/gpt-oss-120b</code></td></tr>
+          <tr><td>Groq: <code>copilot_chat_response</code></td><td class="num">1,697.4 ms</td><td>Live (1,012-char reply)</td></tr>
+          <tr><td>Groq: <code>decompose_problem_tasks</code></td><td class="num">2,380.2 ms</td><td>Live (6 JSON tasks)</td></tr>
+          <tr><td>Offline Stub Fallback (all 3 calls)</td><td class="num">0.0398 ms</td><td>Deterministic fallback</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="ieee-subsec">E. Sample Live Groq Copilot Output</h3>
+    <p class="no-indent">Prompting <code>decompose_problem_tasks()</code> with <code>"Emergency Capacity Signal"</code> (required tech: <code>"Python, maps, time-series, role-based dashboards"</code>) returned 6 structured tasks from Groq in 2,380.2 ms (truncated excerpt of first 2 tasks):</p>
+    <pre class="code-block">[{"title": "Ingest Real-Time ICU Bed and Diversion Data",
+  "priority": "high", "category": "Backend"},
+ {"title": "Expose Capacity API with Role-Based Access",
+  "priority": "high", "category": "Backend"}]</pre>
+
+    <figure>
+      <div class="ss-placeholder">
+        <strong>[Insert Application Screenshot &mdash; Fig. 6]</strong>
+        Capture from live deployment: <i>AI Sprint Copilot Chat + Kanban Backlog / Podium Leaderboard</i>.
+      </div>
+      <div class="fig-caption"><b>Fig. 6.</b> HackNova workspace showing AI Sprint Copilot output and Module 7 live hackathon podium leaderboard.</div>
+    </figure>
+
+    <!-- SECTION VI -->
+    <h2 class="ieee-sec">VI. Limitations &amp; Future Experiments</h2>
+    <p class="no-indent">To ensure strict methodological transparency, the following boundaries and unmeasured metrics are explicitly noted for future empirical evaluation:</p>
+    <ul>
+      <li><b>Unmeasured Metrics:</b> Total container OS-level RAM/RSS under Render load, multi-user concurrent API stress tests (e.g., via Locust/k6), multi-trial Groq API success-rate and p95 latency distributions, and human-rated ranking metrics (Precision@5, NDCG@5, MRR) have not yet been collected.</li>
+      <li><b>Zero Feedback Samples:</b> Although 43 <code>ai_runs</code> exist on Neon PostgreSQL, <code>ai_feedback</code> currently contains 0 rows, preventing empirical weight re-calibration via real user preferences.</li>
+      <li><b>Static Showcase Lists:</b> Partner sponsor listings and historical hall-of-fame projects reside in static TypeScript arrays rather than live database endpoints, and no automated browser E2E test suite exists on the frontend.</li>
+    </ul>
+    <p>Future work will deploy structured mentor/participant user studies to measure Precision@K, automate Playwright frontend testing, and explore adaptive weight tuning driven by accumulated <code>ai_feedback</code> records.</p>
+
+    <!-- SECTION VII -->
+    <h2 class="ieee-sec">VII. Conclusion</h2>
+    <p class="no-indent">This paper presented the design, architecture, implementation, and experimental verification of <b>HackNova</b>, an autonomous hackathon operating platform. By unifying deterministic five-factor teammate matchmaking, NLP skill-gap parsing, Groq LLM sprint assistance with zero-downtime fallback, Kanban sprint workspaces, and weighted rubric judging across a 25-table schema, HackNova bridges the operational gap between hackathon registration and transparent evaluation. Verified across 131 passing backend tests and empirical scaling trials, the proposed architecture delivers sub-20 ms recommendations for typical event cohorts while maintaining strict lightweight deployability.</p>
+
+    <!-- REFERENCES -->
+    <h2 class="ieee-sec">References</h2>
+    <div class="refs">
+      <div class="ref-item"><span class="ref-num">[1]</span><span>S. Ramirez, &ldquo;FastAPI: Modern, high-performance Python web framework,&rdquo; Tiangolo Documentation. [Online]. Available: https://fastapi.tiangolo.com</span></div>
+      <div class="ref-item"><span class="ref-num">[2]</span><span>Meta Open Source, &ldquo;React: The library for web and native user interfaces (v18.3),&rdquo; 2024. [Online]. Available: https://react.dev</span></div>
+      <div class="ref-item"><span class="ref-num">[3]</span><span>M. Bayer, &ldquo;SQLAlchemy 2.0 ORM and Alembic Database Migrations,&rdquo; SQLAlchemy Project. [Online]. Available: https://www.sqlalchemy.org</span></div>
+      <div class="ref-item"><span class="ref-num">[4]</span><span>Groq Inc., &ldquo;GroqCloud OpenAI-Compatible Chat Completions API Reference,&rdquo; 2025. [Online]. Available: https://console.groq.com/docs</span></div>
+      <div class="ref-item"><span class="ref-num">[5]</span><span>M. Jones, J. Bradley, and N. Sakimura, &ldquo;JSON Web Token (JWT),&rdquo; Internet Engineering Task Force (IETF), RFC 7519, May 2015.</span></div>
+      <div class="ref-item"><span class="ref-num">[6]</span><span>Pydantic Services, &ldquo;Pydantic V2 Data Validation and Settings Management,&rdquo; 2024. [Online]. Available: https://docs.pydantic.dev</span></div>
+      <div class="ref-item"><span class="ref-num">[7]</span><span>Neon Inc., &ldquo;Neon Serverless Lakebase Postgres Architecture Documentation,&rdquo; 2025. [Online]. Available: https://neon.tech/docs</span></div>
+    </div>
+
+  </div>
+</body>
+</html>

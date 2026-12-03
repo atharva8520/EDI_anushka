@@ -1,0 +1,186 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+
+\title{HackNova: An Autonomous Hackathon Operating Platform with Deterministic Multi-Factor Teammate Matchmaking and LLM-Powered Sprint Copilot}
+
+\author{\IEEEauthorblockN{Atharv Sachin Bawage}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engineering (AI)} \\
+\textit{Vishwakarma Institute of Information Technology}\\
+Pune, India \\
+atharv.22311777@viit.ac.in}
+\and
+\IEEEauthorblockN{[Co-Author Name(s) / Faculty Guide]}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Engineering (AI)} \\
+\textit{Vishwakarma Institute of Information Technology}\\
+Pune, India \\
+[coauthor.email@viit.ac.in]}
+}
+
+\maketitle
+
+\begin{abstract}
+Conventional hackathon platforms predominantly function as static event directories and passive submission portals, leaving team formation, technical mentorship during time-constrained sprints, and structured multi-criteria evaluation largely unsupported. This paper presents \textbf{HackNova}, an end-to-end full-stack hackathon operating platform integrating a FastAPI backend, a React 18/TypeScript frontend, a 25-table PostgreSQL/SQLite persistence layer, a deterministic multi-factor teammate recommendation engine (\texttt{weighted-v1}), and a Groq Cloud Large Language Model (LLM) Sprint Copilot (\texttt{openai/gpt-oss-120b}) with deterministic offline fallback. First, a rule-based Natural Language Processing (NLP) skill-gap analyzer extracts required technical disciplines from problem statements and identifies unfilled team categories. Second, eligible candidates are deterministically ranked across five weighted features: category complement (40\%), domain overlap (20\%), skill depth (15\%), preferred-role fit (15\%), and schedule availability (10\%). Third, the LLM copilot generates match rationales, decomposes problem statements directly into Kanban backlog tasks, and delivers context-aware engineering guidance. Verification across 131 automated pytest cases (100\% passing in 186.21\,s), a Vite production bundle (2,470 modules, 0 errors), live Neon PostgreSQL telemetry (43 logged AI runs), and a controlled 20-trial simulation ($N=100$) demonstrates that \texttt{weighted-v1} improves mean composite ranking quality to $68.00 \pm 8.83$ compared with $61.91 \pm 11.49$ for skills-only matching ($+9.8\%$) and $31.02 \pm 18.49$ for random selection ($+119.2\%$), while scoring 1,000 candidates in 403.755\,ms using 885.83\,KB peak traced memory.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Hackathon operating platform, teammate recommendation, skill-gap analysis, deterministic multi-factor scoring, Large Language Model (LLM), Groq API, FastAPI, weighted rubric evaluation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Hackathons serve as intensive collaborative venues where multidisciplinary student and professional squads conceptualize, architect, and deliver software prototypes within 24--72 hours. Despite rapid growth in global participation, existing platforms such as Devpost, Devfolio, Unstop, and HackerEarth act primarily as registration listings and final submission forms. Consequently, four persistent operational bottlenecks undermine participant outcomes and organizer oversight:
+\begin{enumerate}
+    \item \textit{Fragmented Squad Formation:} Solo builders struggle to identify peers possessing complementary skills across external chat channels (e.g., Discord or Slack), frequently resulting in imbalanced teams or drop-offs prior to sprint kickoff.
+    \item \textit{Unstructured Sprint Execution:} Teams scatter across disconnected external Kanban boards and mentor queues, while organizers lose real-time progress visibility.
+    \item \textit{High-Latency Technical Ambiguity:} Novice teams spend disproportionate time translating open-ended challenge specifications into concrete schemas, APIs, and sprint tasks.
+    \item \textit{Subjective Deliverable Evaluation:} Basic dropboxes and star ratings omit weighted rubric criteria, producing opaque judging outcomes.
+\end{enumerate}
+
+To overcome these limitations, we designed and implemented \textbf{HackNova}, an integrated innovation operating engine built across seven modules. Rather than deploying memory-intensive neural recommenders that exhibit cold-start instability and opaque rankings, HackNova combines an explainable, deterministic five-feature teammate matchmaker with high-speed generative AI sprint assistance and structured multi-judge rubric scoring.
+
+\section{Comparative Platform Analysis}
+Table~\ref{tab:comparison} contrasts HackNova against established hackathon ecosystems. While core hackathon discovery, squad management, workspaces, matchmaking, AI copilot, submissions, judging, and event leaderboards are dynamically backed by PostgreSQL, public showcase pages (\texttt{VERIFIED\_COMPANIES} and \texttt{SHOWCASE\_PROJECTS}) currently render curated frontend datasets.
+
+\begin{table}[htbp]
+\caption{Functional Comparison of Hackathon Platforms}
+\label{tab:comparison}
+\centering
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Capability} & \textbf{Devpost/Devfolio} & \textbf{Unstop} & \textbf{HackNova} \\
+\midrule
+Core Paradigm & Event archive & Contest portal & Sprint engine \\
+Teammate Match & External Discord & Basic profile & 5-factor ML score \\
+Workspace & External tools & None & Kanban, notes, logs \\
+24/7 AI Mentor & Human only & None & Groq LLM + stub \\
+Submissions & Basic links & Archive upload & Multi-asset JSON \\
+Judging & Ad-hoc / stars & Score upload & Weighted 1--10 rubric \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Architecture \& Database Design}
+HackNova adopts a decoupled three-tier web architecture uniting a React 18/TypeScript client (Vercel CDN), a 77-route FastAPI REST backend (Render container), and a normalized 25-table Neon Serverless PostgreSQL database (SQLite locally) alongside Groq Cloud LLM inference.
+
+\begin{figure}[htbp]
+\centering
+% Replace \fbox with \includegraphics[width=\linewidth]{fig_architecture.png} once exported
+\fbox{\parbox{0.92\linewidth}{\centering\vspace{1.2cm}
+\textbf{[Insert Fig. 1: System Architecture / Landing UI Screenshot]}\\
+\footnotesize \texttt{\textbackslash includegraphics[width=\textbackslash linewidth]\{fig1\_arch.png\}}
+\vspace{1.2cm}}}
+\caption{HackNova decoupled architecture connecting React/Vite, FastAPI services, Neon PostgreSQL, and Groq Cloud API.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Authentication, RBAC \& API Surface}
+Credentials are salted and hashed with \texttt{passlib} (\texttt{bcrypt}), and session tokens are issued as HS256 JWTs carrying \texttt{sub} (UUID) and \texttt{role} claims (60-minute standard expiry; 10,080-minute extended expiry). Production config validation rejects default secrets, secrets shorter than 32 characters, or empty CORS configurations. Role-Based Access Control (RBAC) enforces \texttt{student} and \texttt{admin} permissions via \texttt{get\_current\_user} and \texttt{require\_admin}, alongside active team-membership checks and write-access project guards.
+
+\subsection{Normalized Database Schema (25 Tables)}
+SQLAlchemy introspection (\texttt{Base.metadata.tables}) verifies 25 tables managed via five Alembic migrations (\texttt{0001}--\texttt{0005}): Identity/Talent (\texttt{users}, \texttt{profiles}, \texttt{skills}, \texttt{user\_skills}, \texttt{user\_preferred\_roles}, \texttt{user\_domain\_interests}, \texttt{previous\_projects}), Events/Rubrics (\texttt{hackathons}, \texttt{hackathon\_domains}, \texttt{hackathon\_problems}, \texttt{judging\_criteria}), Squads (\texttt{teams}, \texttt{team\_members}, \texttt{team\_problem\_selections}, \texttt{team\_invites}), Execution (\texttt{projects}, \texttt{milestones}, \texttt{tasks}, \texttt{activity\_logs}, \texttt{project\_notes}, \texttt{checklist\_items}), AI Telemetry (\texttt{ai\_runs}, \texttt{ai\_feedback}), and Judging (\texttt{project\_evaluations}, \texttt{criterion\_scores}).
+
+\section{Matchmaking \& AI Copilot Methodology}
+
+\subsection{Skill-Gap Analysis \& Preprocessing}
+Implemented in \texttt{backend/app/services/ai/skill\_gap.py}, \texttt{tokenize\_technologies()} preserves protected slash tokens (\texttt{ai/ml}, \texttt{ui/ux}, \texttt{ci/cd}) prior to delimiter splitting. \texttt{resolve\_tech\_term()} resolves tokens first via 29 canonical entries in \texttt{TECH\_ALIAS\_MAP} against the 16 database skills, and second via 29 longest-first boundary keywords in \texttt{KEYWORD\_CATEGORY\_MAP} across seven disciplines (\texttt{ROLE\_CATEGORIES}). \texttt{determine\_c\_target()} derives target gap categories $C_{\text{target}}$ via a deterministic cascade: (a) missing/partial problem categories, (b) zero-strength categories, (c) thin categories (strength $<3$), or (d) all seven categories.
+
+\subsection{Deterministic Five-Factor Scoring Model}
+Eligible student candidates (active, unassigned in the target hackathon, with $\ge 1$ skill) are scored in \texttt{scoring.py} on $[0, 100]$:
+\begin{equation}
+\text{Score}(u) = \text{round}\big(100 \times (0.40F_1 + 0.15F_2 + 0.20F_3 + 0.10F_4 + 0.15F_5),\, 1\big)
+\end{equation}
+where $F_1$ measures category complement weighted by proficiency ($1, 2, 3$) capped at $3.0$ per category; $F_2$ computes mean normalized depth within gap categories; $F_3$ computes domain overlap $|D(u) \cap D_{\text{target}}| / |D_{\text{target}}|$ (default $0.5$); $F_4$ scores schedule compatibility ($1.0$ flexible/match, $0.8$ partial, $0.5$ unset, $0.3$ limited, $0.0$ weekday/weekend conflict); and $F_5$ evaluates preferred-role alignment via 24 \texttt{CATEGORY\_ALIASES}. Results are deterministically ordered by \texttt{(-score, full\_name.lower(), str(id))}, returning up to three feature-ranked explanations and logging telemetry in \texttt{ai\_runs} (\texttt{model\_version="weighted-v1"}).
+
+\subsection{Groq Cloud LLM Copilot \& Judging Aggregation}
+\texttt{llm.py} communicates with Groq Cloud (\texttt{openai/gpt-oss-120b}, temperature $0.2$, timeout $12.0$\,s) for match explanations, JSON-formatted task decomposition into Kanban \texttt{tasks}, and 6-turn contextual sprint chat, falling back transparently to \texttt{\_generate\_stub\_response()} on network errors or offline mode. Weighted judge scores aggregate via:
+\begin{equation}
+\text{TotalScore} = \text{round}\!\left(\frac{\sum_j \text{score}_j \cdot \text{weight}_j}{\sum_j \text{weight}_j} \times 10,\, 2\right)
+\end{equation}
+
+\section{Verification \& Experimental Evaluation}
+
+\subsection{Automated Test Verification \& Telemetry}
+Running \texttt{pytest tests -v} verified \textbf{131 passed, 0 failed} in 186.21\,s across all 12 backend test modules (including 17 matchmaking/feedback tests and 5 AI copilot tests). Frontend compilation (\texttt{tsc -b \&\& vite build}) transformed 2,470 modules in 14.55\,s with zero errors. Live Neon PostgreSQL telemetry recorded 43 \texttt{ai\_runs} (20 recommendation runs, 16 skill-gap runs, 5 copilot chats, 2 task decompositions; 0 \texttt{ai\_feedback} rows).
+
+\subsection{Seeded Matchmaking Case Study & Baseline Ablation}
+Evaluating seeded squad \textit{Signal Room} against required technologies \texttt{"Python, maps, time-series, role-based dashboards"} isolated $C_{\text{target}} = [\texttt{"Data"}]$ and scored candidate Meera Iyer at \textbf{88.0} ($F_1=1.0, F_2=1.0, F_3=0.5, F_4=0.8, F_5=1.0$) vs.\ Kabir Joshi at \textbf{20.0}. In a controlled 20-trial simulation ($N=100$ synthetic candidates per trial, Top-5 selection, Table~\ref{tab:ablation}), \texttt{weighted-v1} outperformed skills-only and random baselines on composite multi-factor alignment.
+
+\begin{table}[htbp]
+\caption{Top-5 Candidate Quality Comparison (20 Trials, $N=100$)}
+\label{tab:ablation}
+\centering
+\scriptsize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Method} & \textbf{Composite} & $\mathbf{F_1}$ & $\mathbf{F_2}$ & $\mathbf{F_3}$ & $\mathbf{F_4}$ & $\mathbf{F_5}$ \\
+\midrule
+Weighted-v1 & \textbf{68.00$\pm$8.83} & 0.682 & \textbf{0.867} & \textbf{0.690} & \textbf{0.778} & \textbf{0.410} \\
+Skills-Only & 61.91$\pm$11.49 & \textbf{0.793} & 0.863 & 0.385 & 0.556 & 0.265 \\
+Random      & 31.02$\pm$18.49 & 0.248 & 0.372 & 0.330 & 0.651 & 0.160 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Runtime Scaling, Memory & Endpoint Latencies}
+Scaling micro-benchmarks (10 iterations with Python \texttt{tracemalloc}) and FastAPI \texttt{TestClient} / live Groq measurements are summarized in Table~\ref{tab:perf}.
+
+\begin{table}[htbp]
+\caption{Measured Execution Latency & Memory Footprint}
+\label{tab:perf}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Operation / Benchmark} & \textbf{Mean Latency} & \textbf{Peak Mem} \\
+\midrule
+Matchmaking ($N=4$ candidates) & 1.409\,ms & 5.63\,KB \\
+Matchmaking ($N=50$ candidates) & 18.093\,ms & 47.12\,KB \\
+Matchmaking ($N=500$ candidates) & 201.708\,ms & 454.45\,KB \\
+Matchmaking ($N=1,000$ candidates) & 403.755\,ms & 885.83\,KB \\
+API: \texttt{GET .../recommendations} (5-run) & 26.90\,ms & --- \\
+API: \texttt{GET .../leaderboard} (5-run) & 24.35\,ms & --- \\
+API: \texttt{POST /api/auth/login} (1st run) & 388.89\,ms & --- \\
+Groq LLM: \texttt{explain\_candidate\_match} & 1,649.7\,ms & --- \\
+Groq LLM: \texttt{copilot\_chat\_response} & 1,697.4\,ms & --- \\
+Groq LLM: \texttt{decompose\_problem\_tasks} & 2,380.2\,ms & --- \\
+Offline Stub Fallback (3 calls total) & 0.0398\,ms & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.92\linewidth}{\centering\vspace{1.2cm}
+\textbf{[Insert Fig. 2: AI Copilot \& Leaderboard Screenshot]}\\
+\footnotesize \texttt{\textbackslash includegraphics[width=\textbackslash linewidth]\{fig2\_copilot\_leaderboard.png\}}
+\vspace{1.2cm}}}
+\caption{Workspace AI Sprint Copilot output and Module 7 live podium leaderboard.}
+\label{fig:ui}
+\end{figure}
+
+\section{Limitations \& Future Work}
+Total OS-level container RAM/RSS, concurrent load-testing throughput, multi-trial Groq p95 reliability, and human-annotated Precision@K/NDCG@K evaluations remain unmeasured and constitute planned future experiments alongside collecting non-zero \texttt{ai\_feedback} ratings, migrating static showcase lists to database queries, and adding Playwright browser E2E tests.
+
+\section{Conclusion}
+HackNova demonstrates an effective, deployable architecture for end-to-end hackathon operations, combining deterministic multi-factor teammate recommendation with fault-tolerant Groq LLM assistance and transparent weighted rubric scoring.
+
+\begin{thebibliography}{00}
+\bibitem{b1} S. Ramirez, ``FastAPI: Modern, high-performance Python web framework,'' Tiangolo Documentation. [Online]. Available: \url{https://fastapi.tiangolo.com}
+\bibitem{b2} Meta Open Source, ``React (v18.3) Documentation,'' 2024. [Online]. Available: \url{https://react.dev}
+\bibitem{b3} M. Bayer, ``SQLAlchemy 2.0 ORM and Alembic Database Migrations.'' [Online]. Available: \url{https://www.sqlalchemy.org}
+\bibitem{b4} Groq Inc., ``GroqCloud OpenAI-Compatible API Reference,'' 2025. [Online]. Available: \url{https://console.groq.com/docs}
+\bibitem{b5} M. Jones, J. Bradley, and N. Sakimura, ``JSON Web Token (JWT),'' IETF RFC 7519, May 2015.
+\bibitem{b6} Neon Inc., ``Neon Serverless Postgres Architecture,'' 2025. [Online]. Available: \url{https://neon.tech/docs}
+\end{thebibliography}
+
+\end{document}
